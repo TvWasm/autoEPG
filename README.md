@@ -43,7 +43,7 @@ https://github.com/TvWasm/autoEPG/releases/download/2026-09-09/epg.xml
 
 ## 更新规则
 
-[Update EPG 工作流](https://github.com/TvWasm/autoEPG/actions/workflows/epg.yml) 每天北京时间 **00:00、04:00、08:00、12:00、16:00、20:00** 尝试刷新。GitHub 排队可能延迟，文件不保证整点完成发布。
+[Update EPG 工作流](https://github.com/TvWasm/autoEPG/actions/workflows/epg.yml) 每天北京时间 **00:17、04:17、08:17、12:17、16:17、20:17** 尝试刷新，避开 GitHub Actions 整点调度高峰。实际发布时间取决于排队和抓取耗时。
 
 发布采用两阶段策略：`Priority Yangshipin and CCTV publication` 不依赖省台测试或浏览器，先运行核心路径测试并发布央视频、央视网今天及已公布的后两天数据；完整测试通过后，再启动省台抓取并增强相同日期版本。省台错误或完整测试失败不阻止核心任务执行。核心任务保留可用的同日省台缓存，避免先发布时丢失已有节目。
 

@@ -12,8 +12,8 @@ on:
         required: false
         default: false
   schedule:
-    # Beijing 00:00/04:00/08:00/12:00/16:00/20:00; GitHub may delay runs.
-    - cron: '0 */4 * * *'
+    # Beijing 00:17/04:17/08:17/12:17/16:17/20:17, avoiding GitHub's top-of-hour load.
+    - cron: '17 */4 * * *'
 
 permissions:
   contents: read
