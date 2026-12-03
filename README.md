@@ -45,6 +45,8 @@ https://github.com/TvWasm/autoEPG/releases/download/2026-09-09/epg.xml
 
 [Update EPG 工作流](https://github.com/TvWasm/autoEPG/actions/workflows/epg.yml) 每天北京时间 **00:17、04:17、08:17、12:17、16:17、20:17** 尝试刷新，避开 GitHub Actions 整点调度高峰。实际发布时间取决于排队和抓取耗时。
 
+GitHub 定时事件漏跑时，可用独立调度器在每个四小时周期的第 42 分钟执行 `node scripts/refresh-epg-if-stale.mjs`。脚本给原定任务留出至少 20 分钟，检查 Latest 当天的 `epg.xml` 是否在本轮上传，并在已有任务运行或排队时跳过。需要补跑时，它通过 `workflow_dispatch` 执行常规刷新。调度器须能访问本仓库和 GitHub API，并提供具有 Actions 写权限的 `GH_TOKEN` 或本地 Git 凭据。使用本机调度时，本机及调度器须在线。
+
 发布采用两阶段策略：`Priority Yangshipin and CCTV publication` 不依赖省台测试或浏览器，先运行核心路径测试并发布央视频、央视网今天及已公布的后两天数据；完整测试通过后，再启动省台抓取并增强相同日期版本。省台错误或完整测试失败不阻止核心任务执行。核心任务保留可用的同日省台缓存，避免先发布时丢失已有节目。
 
 每个频道、日期优先使用本轮有效数据；常规央视频道的央视频请求失败、格式错误或返回空表时，尝试央视网同频道接口。再失败则读取本仓库已经发布的同频道同日期数据。兜底下载经过 `SHA256SUMS` 校验和节目时间校验，不能将昨日节目改日期填到今天。`manifest.json` 的 `fallbackUsage` 和可读报告列出兜底频道、日期、原因及原始抓取时间；重新发布缓存不会把旧抓取时间改成当前时间。
