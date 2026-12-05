@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { decode, extractChannels, request, pngLogo, channelAliases, verifyPngLogos } from '../src/source.js';
+import { fileURLToPath } from 'node:url';
+import protobuf from 'protobufjs';
+import { EpgSources } from '../src/cctv.js';
+import { Yangshipin, decode, extractChannels, request, pngLogo, channelAliases, verifyPngLogos } from '../src/source.js';
 
 const pageBytes = await readFile(new URL('./fixtures/page.pb', import.meta.url));
 const programmeBytes = await readFile(new URL('./fixtures/programmes.pb', import.meta.url));
@@ -23,6 +26,40 @@ test('decodes real website protobuf responses and discovers 73 channels', () => 
   assert.equal(programmes.length, 39);
   assert.equal(programmes[0].st, 1788884105);
   assert.equal(programmes[0].name, '生活早参考-特别节目(生活圈)2026-246');
+});
+
+test('an incomplete TV page still schedules programme requests for known satellites', async () => {
+  const dates = ['2026-12-04', '2026-12-05'];
+  const omitted = ['600190405', '600190400', '600190408', '600190737', '600190401', '600190402', '600190407', '600190406', '600190403'];
+  const page = decode('PageResponse', pageBytes);
+  for (const module of page.data.feedModuleList) {
+    module.dataTvChannelList = module.dataTvChannelList.filter(channel => !omitted.includes(channel.pid));
+  }
+  const schema = await protobuf.load(fileURLToPath(new URL('../src/yangshipin.proto', import.meta.url)));
+  const encode = (type, fields) => schema.lookupType(`yangshipin.${type}`).encode({ code: 200, ...fields }).finish();
+  const discovered = extractChannels(page);
+  assert.equal(discovered.length, 64);
+  const yangshipin = new Yangshipin({ retries: 1, fetchImpl: async url => {
+    if (url.endsWith('/navigation/home_top_nav')) {
+      return new Response(encode('NavigationResponse', { data: { tabList: [{ channelTag: 2, feedId: 'tv' }] } }));
+    }
+    if (url.endsWith('/page/tv')) return new Response(encode('PageResponse', page));
+    if (url.endsWith('.png')) return new Response(Uint8Array.of(137, 80, 78, 71, 13, 10, 26, 10));
+    assert.equal(new URL(url).pathname, '/api/yspepg/program/600190405/20261205');
+    return new Response(encode('ProgrammeResponse', { dataList: [{ name: '吉林卫视当天节目', st: 1796401620, et: 1796404020 }] }));
+  } });
+  const source = new EpgSources({ dates, yangshipin });
+  const channels = await source.channels();
+  assert.equal(new Set(channels.map(channel => channel.id)).size, channels.length);
+  assert.deepEqual(channels.find(channel => channel.id === 'tianjinweishi'), discovered.find(channel => channel.id === 'tianjinweishi'));
+  for (const pid of omitted) {
+    const channel = channels.find(channel => channel.pid === pid);
+    assert.equal(channel.groupId, 'weishi');
+    assert.deepEqual(channel.dates, dates);
+  }
+  const jilin = channels.find(channel => channel.id === 'jilinweishi');
+  assert.deepEqual(jilin.legacyIds, ['ysp.600190405']);
+  assert.equal((await source.programmes(jilin, dates[1]))[0].name, '吉林卫视当天节目');
 });
 
 test('PNG normalization removes the WebP CDN directive without blindly renaming file extensions', () => {

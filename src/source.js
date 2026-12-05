@@ -140,12 +140,16 @@ export function extractChannels(page) {
 
 export class Yangshipin {
   constructor(options = {}) { this.options = options; }
-  async channels() {
+  async channels({ dates = [] } = {}) {
     const nav = await request(`${API}oms/pc/navigation/home_top_nav`, 'NavigationResponse', this.options);
     const tab = nav.data?.tabList?.find(t => t.channelTag === 2);
     if (!tab?.feedId) throw new Error('TV navigation missing; upstream schema may have changed');
     const page = await request(`${API}oms/pc/page/${encodeURIComponent(tab.feedId)}`, 'PageResponse', this.options);
-    const channels = extractChannels(page);
+    const discovered = extractChannels(page);
+    const discoveredIds = new Set(discovered.map(channel => channel.id));
+    // The TV page can omit known channels while their programme endpoint still works.
+    const missing = dates.length ? knownYangshipinChannels(dates).filter(channel => !discoveredIds.has(channel.id)) : [];
+    const channels = groupedChannels([...discovered, ...missing]);
     try { await verifyPngLogos(channels, this.options); }
     catch (error) {
       if (!this.options.allowLogoFailure) throw error;

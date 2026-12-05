@@ -52,7 +52,7 @@ export class EpgSources {
     this.failures.length = 0;
     this.warnings.length = 0;
     let channels = [], extra = [];
-    try { channels = await this.yangshipin.channels(); }
+    try { channels = await this.yangshipin.channels({ dates: this.dates }); }
     catch (error) {
       this.failures.push(sourceFailure({ source: 'yangshipin', sourceName: '央视频', phase: 'discovery', error }));
       if (!this.allowPartial) throw error;
