@@ -1,0 +1,33 @@
+name: Promote midnight EPG release
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Beijing 23:55. The script waits until 00:00 if a runner starts early.
+    - cron: '55 15 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  promote:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    concurrency:
+      group: epg-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - run: npm ci --omit=dev
+      - name: Point Latest at the already published programme files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/promote-today-release.mjs --midnight

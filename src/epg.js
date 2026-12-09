@@ -231,6 +231,7 @@ export async function writeArtifacts(directory, dataset) {
   const { from, to } = dataset.manifest.requestedDates;
   const start = windowFor(from, 0, 0).start;
   const stop = windowFor(to, 0, 0).stop;
+  const tomorrow = dateKey(windowFor(dataset.manifest.referenceDate, 0, 0).stop);
   for (let day = start; day < stop; day += DAY) {
     const date = dateKey(day);
     const programmes = dataset.programmes.filter(p => p.start < day + DAY && p.stop > day);
@@ -247,7 +248,7 @@ export async function writeArtifacts(directory, dataset) {
     };
     const files = { 'epg.xml': xml };
     manifest.variants = [{ file: 'epg.xml', days: 1, from: date, to: date, programmeCount: programmes.length, bytes: xml.length }];
-    if (date === dataset.manifest.referenceDate) {
+    if (date === dataset.manifest.referenceDate || date === tomorrow) {
       for (const days of [2, 3]) {
         const end = day + days * DAY;
         // A short, explicitly requested local window must not masquerade as 2/3 days.

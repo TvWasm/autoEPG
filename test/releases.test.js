@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { ASSETS, releasePolicy, upsertRelease, publishDirectory, deleteAllReleases } from '../src/releases.js';
+import { ASSETS, releasePolicy, upsertRelease, promoteTodayRelease, publishDirectory, deleteAllReleases } from '../src/releases.js';
 import { collect, writeArtifacts } from '../src/epg.js';
 import { needsNotification, notificationSummary, notificationLevel } from '../src/notification.js';
 
@@ -18,6 +18,9 @@ class FakeGitHub {
   tags = new Map();
   tagObjects = new Map();
   async call(method, path, body, config) {
+    if (method === 'GET' && path === '/releases/latest') {
+      return structuredClone(this.releases.find(r => r.tag_name === this.latest) ?? null);
+    }
     if (method === 'GET' && path.startsWith('/git/ref/tags/')) return this.tags.get(path.slice('/git/ref/tags/'.length)) ?? null;
     if (method === 'POST' && path === '/git/tags') {
       const tag = { ...body, sha: `tag-${this.nextId++}` };
@@ -42,7 +45,7 @@ class FakeGitHub {
         decodeURIComponent(upload[2]).endsWith('.json') ? 'application/json' : 'text/plain');
       if (++this.uploadCount === this.failUploadAt) throw new Error('upload failed');
       const release = this.releases.find(r => r.id === Number(upload[1]));
-      const asset = { id: this.nextId++, name: decodeURIComponent(upload[2]), size: body.length,
+      const asset = { id: this.nextId++, name: decodeURIComponent(upload[2]), state: 'uploaded', size: body.length,
         digest: `sha256:${createHash('sha256').update(body).digest('hex')}` };
       release.assets.push(asset);
       return structuredClone(asset);
@@ -105,6 +108,51 @@ test('refreshes an existing date in place and promotes its prerelease when the d
   assert.equal(api.latest, options.today);
   assert.notEqual(api.releases[0].assets[0].digest, digest);
   assert.deepEqual(api.releases[0].assets.map(a => a.name), ASSETS);
+});
+
+test('at Beijing midnight promotes the ready date in place without touching its files', async () => {
+  const api = new FakeGitHub();
+  const yesterday = '2026-09-08';
+  await upsertRelease(api, { ...options, today: yesterday, date: yesterday });
+  await upsertRelease(api, { ...options, today: yesterday });
+  const ready = structuredClone(api.releases[1]);
+  const clock = { currentDate: () => options.today };
+  assert.equal((await promoteTodayRelease(api, { currentDate: () => yesterday })).status, 'already-latest');
+  assert.equal(api.latest, yesterday);
+  assert.equal((await promoteTodayRelease(api, clock)).status, 'promoted');
+  assert.equal(api.latest, options.today);
+  assert.deepEqual(api.releases[1], { ...ready, prerelease: false, make_latest: 'true' });
+  assert.equal(api.uploadCount, 2 * ASSETS.length);
+  assert.equal((await promoteTodayRelease(api, clock)).status, 'already-latest');
+  assert.equal(api.published.length, 3);
+});
+
+test('skips missing, draft, incomplete or staging releases and rechecks the date before promoting', async () => {
+  const api = new FakeGitHub();
+  const clock = { currentDate: () => options.today };
+  assert.equal((await promoteTodayRelease(api, clock)).status, 'unavailable');
+  await upsertRelease(api, { ...options, today: '2026-09-08' });
+  const release = api.releases[0];
+  release.draft = true;
+  assert.equal((await promoteTodayRelease(api, clock)).status, 'unavailable');
+  release.draft = false;
+  const asset = release.assets.pop();
+  assert.equal((await promoteTodayRelease(api, clock)).status, 'unavailable');
+  release.assets.push(asset, { name: '__autoepg_staging_epg.xml' });
+  assert.equal((await promoteTodayRelease(api, clock)).status, 'unavailable');
+  release.assets.pop();
+  const dates = [options.today, '2026-09-10'];
+  assert.equal((await promoteTodayRelease(api, { currentDate: () => dates.shift() })).status, 'date-changed');
+  assert.equal(api.latest, null);
+  assert.equal(api.published.length, 1);
+});
+
+test('a publish that crosses midnight classifies its release using the new Beijing date', async () => {
+  const api = new FakeGitHub();
+  const yesterday = '2026-09-08';
+  const policy = await upsertRelease(api, { ...options, today: yesterday, currentDate: () => options.today });
+  assert.equal(api.latest, options.today);
+  assert.deepEqual(policy, releasePolicy(options.today, options.today));
 });
 
 test('failed staging upload preserves all previously published file names and contents', async () => {

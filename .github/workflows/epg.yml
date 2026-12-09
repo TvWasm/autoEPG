@@ -45,7 +45,7 @@ jobs:
       - name: Refresh priority sources with verified same-date fallbacks
         id: generate
         timeout-minutes: 9
-        run: npm run generate -- --core-only --past-days 0 --future-days 2
+        run: npm run generate -- --core-only --past-days 0 --future-days 3
       - name: Publish today's usable EPG before provincial collection
         id: release
         env:

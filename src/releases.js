@@ -46,6 +46,23 @@ export class GitHub {
   }
 }
 
+export async function promoteTodayRelease(api, { currentDate = () => dateKey(Date.now() / 1000) } = {}) {
+  const date = currentDate();
+  const [latest, release] = await Promise.all([
+    api.call('GET', '/releases/latest', undefined, { allow404: true }),
+    api.call('GET', `/releases/tags/${date}`, undefined, { allow404: true }),
+  ]);
+  if (latest?.tag_name === date) return { status: 'already-latest', date };
+  if (!release || release.tag_name !== date || release.draft ||
+      release.assets.some(asset => asset.name.startsWith('__autoepg_')) ||
+      !ASSETS.every(name => release.assets.some(asset => asset.name === name && asset.state === 'uploaded' && asset.size > 0))) {
+    return { status: 'unavailable', date };
+  }
+  if (currentDate() !== date) return { status: 'date-changed', date };
+  await api.call('PATCH', `/releases/${release.id}`, { prerelease: false, make_latest: 'true' });
+  return { status: 'promoted', date, url: release.html_url };
+}
+
 export async function ensureDateTag(api, date, commit) {
   windowFor(date, 0, 0);
   const ref = await api.call('GET', `/git/ref/tags/${date}`, undefined, { allow404: true });
@@ -79,7 +96,7 @@ export async function deleteAllReleases(api) {
   return releases.length;
 }
 
-export async function upsertRelease(api, { date, today, commit, body, files }) {
+export async function upsertRelease(api, { date, today, commit, body, files, currentDate = () => today }) {
   const policy = releasePolicy(date, today);
   let release = await api.call('GET', `/releases/tags/${date}`, undefined, { allow404: true });
   if (release?.immutable) throw new Error(`Release ${date} is immutable; disable release immutability to refresh daily assets`);
@@ -117,7 +134,9 @@ export async function upsertRelease(api, { date, today, commit, body, files }) {
     }
     throw error;
   }
-  await api.call('PATCH', `/releases/${release.id}`, { ...policy, body, draft: false });
+  // A run that spans Beijing midnight must use the new date for the Latest flag.
+  const publicationPolicy = releasePolicy(date, currentDate());
+  await api.call('PATCH', `/releases/${release.id}`, { ...publicationPolicy, body, draft: false });
   // Clean only our staging/backup assets. Leave user-added attachments untouched.
   const current = await api.call('GET', `/releases/${release.id}`);
   for (const asset of current.assets ?? []) {
@@ -126,7 +145,7 @@ export async function upsertRelease(api, { date, today, commit, body, files }) {
       catch (error) { console.warn(`Cleanup ${date}: ${error.message}`); }
     }
   }
-  return policy;
+  return publicationPolicy;
 }
 
 export async function publishDirectory(api, directory, commit, {
@@ -172,7 +191,7 @@ export async function publishDirectory(api, directory, commit, {
       throw new Error('Beijing midnight crossed while publishing; rerun with fresh schedules');
     }
     try {
-      const policy = await upsertRelease(api, item);
+      const policy = await upsertRelease(api, { ...item, currentDate });
       published++;
       console.log(`${item.date}: ${policy.prerelease ? 'Pre-release' : policy.make_latest === 'true' ? 'Latest' : 'Release'}`);
     } catch (error) {
