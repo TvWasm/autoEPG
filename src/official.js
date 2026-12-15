@@ -1,6 +1,8 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import { createHash, randomUUID } from 'node:crypto';
 import { errorMessage } from './diagnostics.js';
+import { cctvProgrammes } from './cctv.js';
+import { dateKey } from './epg.js';
 
 const WEB_USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
 
@@ -572,7 +574,61 @@ export async function hbtvProgrammes(channelId, date, options = {}) {
   });
 }
 
+const SZTV_EPG = 'https://hls-api.sztv.com.cn/api/getEpgs';
+const NJTV_EPG = 'https://apigateway.nbs.cn/Liveprogram/getEPGByTaskId';
+
+export function cntvProvincialProgrammes(channelId, date, options = {}) {
+  if (!/^(?:btv[234579]|cdtv[15]|yanbian)$/.test(channelId)) throw new Error('Invalid CNTV local channel ID');
+  return cctvProgrammes({ pid: channelId, url: 'https://tv.cctv.com/' }, date, options);
+}
+
+export async function sztvProgrammes(channelId, date, options = {}) {
+  if (!/^[A-Za-z0-9]{7,10}$/.test(channelId)) throw new Error('Invalid SZTV channel ID');
+  const start = beijingTime(`${date} 00:00:00`);
+  const today = beijingTime(`${dateKey((options.now ?? Date.now()) / 1000)} 00:00:00`);
+  if (start > today) return [];
+  // Each response contains the requested day and the six preceding days.
+  const anchor = start >= today - 6 * 86400 ? today : start;
+  const url = `${SZTV_EPG}?${new URLSearchParams({ channelId, daytime: anchor * 1000 })}`;
+  const body = await cached(url, options, async () => JSON.parse(await officialRequest(url, options)));
+  if (body.done !== 'ok' || body.id !== channelId || !Array.isArray(body.list)) throw new Error('Invalid SZTV schedule response');
+  const day = body.list.find(entry => Number(entry.daytime) === start * 1000);
+  if (!day) return [];
+  if (!Array.isArray(day.programme)) throw new Error('Invalid SZTV programme list');
+  const slots = day.programme.map(({ s, t }) => {
+    if (typeof t !== 'string' || !t.trim() || !Number.isSafeInteger(s) || s < 0 || s >= 86400000 || s % 1000) {
+      throw new Error('Invalid SZTV programme offset or title');
+    }
+    return { name: t, st: start + s / 1000 };
+  }).sort((a, b) => a.st - b.st);
+  // The player's last slot ends at midnight. The normal validator audits
+  // zero-duration rows when the source lists several entries at one instant.
+  return slots.map((slot, i) => ({ ...slot, et: slots[i + 1]?.st ?? start + 86400 }));
+}
+
+export async function njtvProgrammes(channelId, date, options = {}) {
+  const ids = /^(\d+):(\d+)$/.exec(channelId);
+  if (!ids) throw new Error('Invalid NJTV task or content ID');
+  const [, taskId, contentid] = ids;
+  const start = beijingTime(`${date} 00:00:00`);
+  const url = `${NJTV_EPG}?${new URLSearchParams({ taskId, contentid, gettime: start + 43200 })}`;
+  const body = JSON.parse(await officialRequest(url, options));
+  if (body.error === -1 && body.msg === '没有数据') return [];
+  if (body.error !== 0 || !Array.isArray(body.data)) throw new Error('Invalid NJTV schedule response');
+  return body.data.map(row => {
+    if (String(row.taskId) !== taskId) throw new Error('NJTV response channel mismatch');
+    const st = beijingTime(row.startTime), et = beijingTime(row.endTime);
+    if (st !== row.start_time || et !== row.end_time || st < start || st >= start + 86400) {
+      throw new Error('NJTV response time or date mismatch');
+    }
+    return { name: row.name, st, et, programId: row.epgId };
+  });
+}
+
 export const OFFICIAL_ADAPTERS = {
+  cntv: { name: '央视网地方频道', source: 'https://api.cntv.cn/epg/getEpgInfoByChannelNew', programmes: cntvProvincialProgrammes },
+  sztv: { name: '深圳广播电影电视集团', source: SZTV_EPG, programmes: sztvProgrammes },
+  njtv: { name: '南京广播电视集团', source: NJTV_EPG, programmes: njtvProgrammes },
   hbtv: { name: '湖北广播电视台长江云 TV', source: 'https://cjy-iptv.hbtv.com.cn/wxcms3/remote-wx/api/cj-cloud/play/null/show', programmes: hbtvProgrammes },
   nxtv: { name: '宁夏广播电视台黄河云', source: 'https://api.ningxiahuangheyun.com/?mod=get_appdata&appid=nxtv-tv', programmes: nxtvProgrammes },
   qhbtv: { name: '青海广播电视台', source: 'https://mapi.qhbtv.com.cn/cloudlive-manage-mapi/api/topic/program/list', programmes: qhbtvProgrammes },

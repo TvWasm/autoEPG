@@ -275,6 +275,374 @@
       "width": 300,
       "height": 180,
       "bytes": 27608
+    },
+    "beijinglocal189": {
+      "file": "beijinglocal189.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Beijing3.png",
+      "sha256": "117b815bb08786ab80ccaad75823fd73bf0c53a7a91105b2de5dc79e0829e9bb",
+      "width": 300,
+      "height": 180,
+      "bytes": 22929
+    },
+    "beijinglocal190": {
+      "file": "beijinglocal190.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Beijing5.png",
+      "sha256": "49e836fea6595eb5db6bd6d27ab5fbe3781694e15da0835023a6adf3afe50034",
+      "width": 300,
+      "height": 180,
+      "bytes": 26031
+    },
+    "beijinglocal191": {
+      "file": "beijinglocal191.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Beijing4.png",
+      "sha256": "be7bd93e6e0cd66c672923f132b3800e80f7ea29e5ca828a16a46510259ebf3b",
+      "width": 300,
+      "height": 180,
+      "bytes": 24011
+    },
+    "beijinglocal192": {
+      "file": "beijinglocal192.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Beijing2.png",
+      "sha256": "bc3718dd9e05653d5ba600bfeb103f7693544ab4c8e7146ac571bafb39cc2845",
+      "width": 300,
+      "height": 180,
+      "bytes": 23507
+    },
+    "beijinglocal194": {
+      "file": "beijinglocal194.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Beijing7.png",
+      "sha256": "60d097bebf7e73a826f43707c4d863c4fc6e6e2b5ac33d334a9d97615d8ea7f8",
+      "width": 300,
+      "height": 180,
+      "bytes": 22112
+    },
+    "beijinglocal195": {
+      "file": "beijinglocal195.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Beijing1.png",
+      "sha256": "e108cddcb32829779615cce0769180275844a4e122600e410355927ef62755e2",
+      "width": 300,
+      "height": 180,
+      "bytes": 23011
+    },
+    "chengdunews": {
+      "file": "chengdunews.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Chengdu1.png",
+      "sha256": "d027adac479ac36716f3861ebec5399a50777d878e998a9def757eb585b33a4a",
+      "width": 300,
+      "height": 180,
+      "bytes": 23342
+    },
+    "chengdupublic": {
+      "file": "chengdupublic.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Chengdu5.png",
+      "sha256": "64ad37c75c1023c2570580518bcd1aeb25dcfc47544d32176db16f1d8b626f6b",
+      "width": 300,
+      "height": 180,
+      "bytes": 24253
+    },
+    "fujianlocal8": {
+      "file": "fujianlocal8.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Haixia.png",
+      "sha256": "02ef8e1becccc0f02d9846bd4553e32a858fc2614466d99f7c387e8bfb53bab1",
+      "width": 300,
+      "height": 180,
+      "bytes": 33728
+    },
+    "gansuweishi": {
+      "file": "gansuweishi.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Gansu.png",
+      "sha256": "d99b3694f3608fff31e086a00466c74d4df92ba085ad4265a571bbf03e2519d7",
+      "width": 300,
+      "height": 180,
+      "bytes": 45948
+    },
+    "guangdonglocal17": {
+      "file": "guangdonglocal17.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangdong9.png",
+      "sha256": "ea75d57c249616216ba2b31fdb4ed20bcd89c6f59e968f49c997311fdad045fb",
+      "width": 300,
+      "height": 180,
+      "bytes": 23933
+    },
+    "guangdonglocal18": {
+      "file": "guangdonglocal18.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangdong1.png",
+      "sha256": "ed99adf4aa22160e5d2c932544b1beea406b90a15034ea5943e5460605cc3e39",
+      "width": 300,
+      "height": 180,
+      "bytes": 23314
+    },
+    "guangdonglocal19": {
+      "file": "guangdonglocal19.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangdong2.png",
+      "sha256": "27717b946cb2745fb7dc747369dab416364d4b00a84fd0ae38466b4ca23ed1cd",
+      "width": 300,
+      "height": 180,
+      "bytes": 22809
+    },
+    "guangdonglocal20": {
+      "file": "guangdonglocal20.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangdong5.png",
+      "sha256": "26fdfcc3909ca2abb05f5cc244ead3b4b47db27db6e1a5fad4afc0bd952fa0b4",
+      "width": 300,
+      "height": 180,
+      "bytes": 23336
+    },
+    "guangdonglocal21": {
+      "file": "guangdonglocal21.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangdong10.png",
+      "sha256": "d33aa382f551e58c40fb1b50455f74910bd8173ef1370738dc26cf171ad999e6",
+      "width": 300,
+      "height": 180,
+      "bytes": 20194
+    },
+    "guangdonglocal23": {
+      "file": "guangdonglocal23.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangdong3.png",
+      "sha256": "e780f4bfa185e5df7080c3728922eb8995265857d69abdd7f3aced2d5bdb82b1",
+      "width": 300,
+      "height": 180,
+      "bytes": 24552
+    },
+    "guangdonglocal25": {
+      "file": "guangdonglocal25.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangdong6.png",
+      "sha256": "6effbe4f333d0b6d38f9eab0db9f7d61f4c32176658f7d4cacbac1cf159e7614",
+      "width": 300,
+      "height": 180,
+      "bytes": 21140
+    },
+    "guangdonglocal26": {
+      "file": "guangdonglocal26.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangdong14.png",
+      "sha256": "0f257983c2df4580f5772b96c74b9fbba90322a27781390b60e26d96f5667ff1",
+      "width": 300,
+      "height": 180,
+      "bytes": 23841
+    },
+    "guangdonglocal27": {
+      "file": "guangdonglocal27.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangdong16.png",
+      "sha256": "52a6b62694e1aed6f79255a88292993e3cc4dbf73cbf81a9bdbdf2ed51b238c2",
+      "width": 300,
+      "height": 180,
+      "bytes": 26028
+    },
+    "guangdonglocal28": {
+      "file": "guangdonglocal28.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangdong11.png",
+      "sha256": "31a408a8f143add44ea0bee19f7b8a0bffffd6ac9bc0cfec5a9ba52d7ee03b6a",
+      "width": 300,
+      "height": 180,
+      "bytes": 26796
+    },
+    "hainanlocal48": {
+      "file": "hainanlocal48.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Sansha.png",
+      "sha256": "c4e59b5d0cebd0fe3ba4e24102685353072497e1a52f1019f685d1d8101c1b29",
+      "width": 300,
+      "height": 180,
+      "bytes": 27237
+    },
+    "hubeilocal179": {
+      "file": "hubeilocal179.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Hubei6.png",
+      "sha256": "fa4d284cf161ef63b8aa852bfc949d3eafe9692f28f25bf07e130e69c57af7a8",
+      "width": 300,
+      "height": 180,
+      "bytes": 20351
+    },
+    "hubeilocal180": {
+      "file": "hubeilocal180.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Hubei1.png",
+      "sha256": "3c0ef9bf1e0d1ab0bf5c56e712dd76891fc97595653f121fc4ba91f07f591074",
+      "width": 300,
+      "height": 180,
+      "bytes": 19998
+    },
+    "hubeilocal182": {
+      "file": "hubeilocal182.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Hubei2.png",
+      "sha256": "b9ba9eb040ce2d49721237be52871f99dc324231ee6695c90ebed76f28898306",
+      "width": 300,
+      "height": 180,
+      "bytes": 20659
+    },
+    "hubeilocal184": {
+      "file": "hubeilocal184.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Hubei3.png",
+      "sha256": "183c45a45f14ebb9f1d144fd92f052c14b91ed1f23a161cf350ea87637d05ed9",
+      "width": 300,
+      "height": 180,
+      "bytes": 20178
+    },
+    "hubeilocal185": {
+      "file": "hubeilocal185.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Hubei7.png",
+      "sha256": "41a0c7d8ebd440878c18563397087d361beb5fc729f5c587b4bc9f11cfdc285b",
+      "width": 300,
+      "height": 180,
+      "bytes": 18962
+    },
+    "jilinweishi": {
+      "file": "jilinweishi.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Jilin.png",
+      "sha256": "8b3d6053d6acce019b1c155ad213e6b1d4f384f09594bb39e28818b2ad68c7fd",
+      "width": 300,
+      "height": 180,
+      "bytes": 32897
+    },
+    "nanjingculture": {
+      "file": "nanjingculture.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E5%8D%97%E4%BA%AC%E6%96%87%E6%97%85%E7%BA%AA%E5%BD%95.png",
+      "sha256": "c040a304d16926cdf9b62c444b3351406abcf7255f8f3d8098acbfa3e924984b",
+      "width": 380,
+      "height": 180,
+      "bytes": 34824
+    },
+    "nanjingeducation": {
+      "file": "nanjingeducation.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E5%8D%97%E4%BA%AC%E6%95%99%E7%A7%91.png",
+      "sha256": "5f6f35272beec9c488ddba5fc4d1a468dacf7c297f64cc0bdef5cd5caa8bd143",
+      "width": 380,
+      "height": 180,
+      "bytes": 35175
+    },
+    "nanjinglife": {
+      "file": "nanjinglife.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E5%8D%97%E4%BA%AC%E5%8D%81%E5%85%AB%E7%94%9F%E6%B4%BB.png",
+      "sha256": "93fe5922600955ea547d4b0c62d828ebe9db125a7c8304bebd092ca42e0f46fc",
+      "width": 600,
+      "height": 156,
+      "bytes": 94497
+    },
+    "nanjingnews": {
+      "file": "nanjingnews.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E5%8D%97%E4%BA%AC%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88.png",
+      "sha256": "f199681edbf7503a59e6db7373c57da1e5c0b66104ac2b169a10dba10e901718",
+      "width": 380,
+      "height": 180,
+      "bytes": 34040
+    },
+    "neimengguweishi": {
+      "file": "neimengguweishi.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Neimeng.png",
+      "sha256": "b0a164b0100ff855f59e8b054724214d827856d7b8b89a26463095d7f0fe2cbb",
+      "width": 300,
+      "height": 180,
+      "bytes": 22027
+    },
+    "ningxiagonggong": {
+      "file": "ningxiagonggong.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Ningxia1.png",
+      "sha256": "9a2197676a629b3320e12ac57192ed0fe4d56fb0dcff09e434cc9cc0eb3b163d",
+      "width": 300,
+      "height": 180,
+      "bytes": 25029
+    },
+    "ningxiaweishi": {
+      "file": "ningxiaweishi.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Ningxia.png",
+      "sha256": "409263eb18d23cb6099b10ed68d196c48a38a0fac2afdb4333306f0c7e89dc57",
+      "width": 300,
+      "height": 180,
+      "bytes": 15464
+    },
+    "qinghaiweishi": {
+      "file": "qinghaiweishi.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Qinghai.png",
+      "sha256": "e41f2ff85d297b609b611acf4fa455b1c4462b831de80cdbb15e8b7b71460fd9",
+      "width": 300,
+      "height": 180,
+      "bytes": 36049
+    },
+    "shaanxiweishi": {
+      "file": "shaanxiweishi.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shanxi.png",
+      "sha256": "9041c3cbf89cf609a5edf971e865b3f0b19812db5e537df92d63199d285940e8",
+      "width": 300,
+      "height": 180,
+      "bytes": 23580
+    },
+    "shanxiweishi": {
+      "file": "shanxiweishi.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shanxi_.png",
+      "sha256": "7196a2e6afd373597aafd1bd2140b38a2687f7addddde07553c62f08325f97cf",
+      "width": 300,
+      "height": 180,
+      "bytes": 12226
+    },
+    "shenzhenchildren": {
+      "file": "shenzhenchildren.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shenzhen6.png",
+      "sha256": "05ada7997e868a4f798cc575f30a602e5fc9f3f0300aa704f2e9fa06c6b0004e",
+      "width": 300,
+      "height": 180,
+      "bytes": 44106
+    },
+    "shenzhendushi": {
+      "file": "shenzhendushi.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shenzhen1.png",
+      "sha256": "2c96ffdc98e8d72479eb8a9afa6e27066f0f728a5ca0ca0ec9d019dc1a4c1fff",
+      "width": 300,
+      "height": 180,
+      "bytes": 44547
+    },
+    "shenzheninternational": {
+      "file": "shenzheninternational.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shenzhen7.png",
+      "sha256": "281d0548b488cb369d3f6d84ebdc5963b0493bb23d1e6e89bca201d278d535ae",
+      "width": 300,
+      "height": 180,
+      "bytes": 44502
+    },
+    "shenzhenmobile": {
+      "file": "shenzhenmobile.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%B7%B1%E5%9C%B3%E7%A7%BB%E5%8A%A8.png",
+      "sha256": "72ab30e1158f52d7e910d7c6c2d70284e74e67c36ce1c565336f3b9027fa3666",
+      "width": 300,
+      "height": 180,
+      "bytes": 14898
+    },
+    "shenzhenseries": {
+      "file": "shenzhenseries.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shenzhen2.png",
+      "sha256": "f0ccf442edb30bb4f548fdfb0fd33483e75e5db893b403f7a0aea21b558f622f",
+      "width": 300,
+      "height": 180,
+      "bytes": 41996
+    },
+    "xizangweishi": {
+      "file": "xizangweishi.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Xizang.png",
+      "sha256": "c798b0f672301a8959ce95cf9a7f5c172e0e723c8fb9211de18d0e19d44a8cb9",
+      "width": 300,
+      "height": 180,
+      "bytes": 27989
+    },
+    "yanbianweishi": {
+      "file": "yanbianweishi.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Yanbian.png",
+      "sha256": "c12e84f0a9043efb30f10c28d16e991a96ab269313496fce8b2319c68bba3b2c",
+      "width": 300,
+      "height": 180,
+      "bytes": 15879
+    },
+    "yunnanlocal150": {
+      "file": "yunnanlocal150.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Yunnan1.png",
+      "sha256": "f2a1d6b2b58ae9ed890530255bf5d6efb2fe5f685056e0d64c8e35e9bd0f525b",
+      "width": 300,
+      "height": 180,
+      "bytes": 33362
+    },
+    "yunnanweishi": {
+      "file": "yunnanweishi.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Yunnan.png",
+      "sha256": "9da3fa3e8107099d9b1fdf8d7904627521a8804a4583c40702048b624db8dd1c",
+      "width": 300,
+      "height": 180,
+      "bytes": 34119
     }
   }
 }

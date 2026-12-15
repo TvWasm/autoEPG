@@ -98,7 +98,7 @@ https://your-stream-provider.example/cctv1.m3u8
 
 原有频道分组跟随央视频源站分类（包括源站归入卫视频道的 CETV1）。新补充频道进入“省级频道”，其中也可能包括央视频尚未提供的卫视；已有卫视继续位于“卫视频道”，不重复创建。日期版本也提供单日分组文件。分组和完整文件使用相同的频道 ID、别名及已配置台标；没有可靠 PNG 台标的新增频道暂不输出 `icon`。
 
-台标链接统一为真正的 PNG。CCTV 的 34 个频道使用项目内 [assets/logos](assets/logos/README.md) 的银白渐变透明台标，通过本仓库 Raw 地址提供；每次生成校验本地文件签名和 SHA-256。CGTN、卫视频道继续使用源站 PNG，移除 WebP 转换参数，并通过无登录、无 Referer 的请求验证 PNG 签名。图片不内嵌到 XML，避免增加体积。XMLTV 字段、频道关联和跨日语义见 [接入说明](docs/xmltv.md)。
+台标链接统一为真正的 PNG。CCTV、部分卫视和地方频道使用项目内 [assets/logos](assets/logos/README.md) 的台标，通过本仓库 Raw 地址提供。每次生成校验本地文件签名和 SHA-256。其余央视频频道使用可用的源站 PNG，移除 WebP 转换参数，并通过无登录、无 Referer 的请求验证 PNG 签名。图片不内嵌到 XML，避免增加体积。XMLTV 字段、频道关联和跨日语义见 [接入说明](docs/xmltv.md)。
 
 ## 免费额度
 
@@ -148,9 +148,9 @@ npm run generate -- --date 2026-09-09 --past-days 0 --future-days 0
 
 ### 省级台频道
 
-[省级频道目录](src/provincial-channels.json) 根据 [webSourceM3U8/webview.txt](https://github.com/buhanzhe/webSourceM3U8/blob/main/webview.txt) 的 2026-10-22 列表整理，包含省级台、直辖市台旗下频道，不含市县台；同播清晰度、同一频道的多个地址合并。原列表整理出 225 个目标频道，另根据官网补充宁夏公共、宁夏文旅，当前目录共 227 个频道；新增 ID 固定保存在目录中，名称和别名用于播放器匹配。日常运行读取本地目录，不执行播放列表中的 JavaScript 或 `ujs` 参数。
+[地方频道目录](src/provincial-channels.json) 根据 [webSourceM3U8/webview.txt](https://github.com/buhanzhe/webSourceM3U8/blob/main/webview.txt) 整理，目前列出 239 个省级、直辖市及经验证的地方频道。同播清晰度和重复地址合并，频道 ID 固定保存在目录中，名称和别名用于播放器匹配。日常运行读取本地目录，不执行播放列表中的 JavaScript 或 `ujs` 参数。
 
-已有目标卫视保留频道 ID、分组和台标；已有官网适配的卫视按日期优先使用该台官网完整节目单，官网未公布的日期再使用央视频。不会将两个来源的同日节目混合。新增频道只使用电视台官网及官网调用的接口，不使用第三方 EPG。
+已有目标卫视保留频道 ID 和分组。已有官网适配的卫视按日期优先使用该台官网完整节目单，官网未公布的日期再使用央视频。新增频道使用电视台或央视网提供的公开节目单。
 
 已接通浙江、山西、河北、江苏、广东、新疆、上海、广西、河南、海南、山东、福建、陕西、云南、青海、宁夏、湖北及上海教育台的官方节目接口。广东通过 Playwright 无头 Chromium 打开官网，使用官网签名模块请求节目接口；云南优先在无头浏览器页面中请求官网日期接口，浏览器遇到网络或跨域错误时，再带官网请求头直连同一官方接口；其余直接请求官网接口。官网接口或签名变更会明确失败，不切换第三方源。GitHub Actions 自动安装 Chromium，本地首次运行也需安装浏览器。
 
@@ -160,7 +160,7 @@ npm run generate -- --date 2026-09-09 --past-days 0 --future-days 0
 
 陕西官网接口仅提供当天时分节目表，使用响应的 HTTP `Date` 确认北京时间日期，只收录当天，不将其用于历史或未来日期。同一节目块被官网赋予多个标题且起止时间完全相同时，保留全部标题为 `标题一 / 标题二`，原始标题列表及区间记录在 `combinedProgrammes`，不推断块内边界；不同起止时间的冲突仍严格校验。福建使用新版官网的匿名商户配置及带明确日期、秒级起止时间的节目接口。山东官网导出的空白零时长表格占位行单独审计，不当作节目。
 
-**227 个目录频道尚未全部接通。** `provincial-coverage.json` 区分 `existing`、`imported`、`fetch-failed`、`no-published-schedule` 和 `official-adapter-pending`，列出官方页面、来源、失败日期和实际日期；不能把目录数量当作实际覆盖数量。待接通频道需要逐台实现官网适配。已配置且通常公布节目的频道，当天缺少节目或覆盖率不足会告警；官方长期空节目页单独标记，不计入该分母。
+`provincial-coverage.json` 区分 `existing`、`imported`、`fetch-failed`、`no-published-schedule` 和 `official-adapter-pending`，列出官方页面、来源、失败日期和实际日期。已配置且通常公布节目的频道，当天缺少节目或覆盖率不足会告警。官方长期空节目页单独标记。
 
 已检查但未接通入口的具体情况见[官网适配调查记录](docs/official-source-research.md)。上海教育台的列表按实际开始时间排序，以后续真实开始时间确定区间，最后一条没有可靠结束依据时记入审计，不使用播放链接中可能延伸到次日的回看窗口补节目。
 

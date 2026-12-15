@@ -90,7 +90,7 @@ test('checks real PNG signature, deduplicates shared logos and rejects disguised
 
 test('bundled CCTV logos pass checksum and PNG validation without fetching upstream copies', async () => {
   const channels = extractChannels(decode('PageResponse', pageBytes))
-    .filter(c => new URL(c.logo).hostname === 'raw.githubusercontent.com');
+    .filter(c => c.groupId === 'cctv' && new URL(c.logo).hostname === 'raw.githubusercontent.com');
   assert.equal(channels.length, 34);
   assert.equal(await verifyPngLogos(channels, {
     fetchImpl: async () => { throw new Error('Project logos should be verified from the checkout'); },

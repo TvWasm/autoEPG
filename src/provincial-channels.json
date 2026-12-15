@@ -1,7 +1,7 @@
 {
   "source": "https://github.com/buhanzhe/webSourceM3U8/blob/main/webview.txt",
   "checkedAt": "2026-10-22",
-  "scope": "省级台及直辖市台旗下频道，排除市县台；同播清晰度和重复地址合并",
+  "scope": "省级台及直辖市台旗下频道，以及参考列表中已验证官网节目单的市级频道；同播清晰度和重复地址合并",
   "channels": [
     {
       "id": "beijingweishi",
@@ -3136,11 +3136,16 @@
       "name": "北京文艺",
       "province": "北京",
       "aliases": [
-        "北京文艺"
+        "北京文艺",
+        "BRTV文艺"
       ],
       "urls": [
         "https://www.btime.com/btv/btvsy_index?tag=1"
-      ]
+      ],
+      "native": {
+        "type": "cntv",
+        "channelId": "btv2"
+      }
     },
     {
       "id": "beijinglocal190",
@@ -3148,33 +3153,48 @@
       "province": "北京",
       "aliases": [
         "北京纪实科教",
-        "纪实科教"
+        "纪实科教",
+        "BRTV纪实科教"
       ],
       "urls": [
         "https://www.btime.com/btv/btvsy_index?tag=2"
-      ]
+      ],
+      "native": {
+        "type": "cntv",
+        "channelId": "btv3"
+      }
     },
     {
       "id": "beijinglocal191",
       "name": "北京影视",
       "province": "北京",
       "aliases": [
-        "北京影视"
+        "北京影视",
+        "BRTV影视"
       ],
       "urls": [
         "https://www.btime.com/btv/btvsy_index?tag=3"
-      ]
+      ],
+      "native": {
+        "type": "cntv",
+        "channelId": "btv4"
+      }
     },
     {
       "id": "beijinglocal192",
       "name": "北京财经",
       "province": "北京",
       "aliases": [
-        "北京财经"
+        "北京财经",
+        "BRTV财经"
       ],
       "urls": [
         "https://www.btime.com/btv/btvsy_index?tag=4"
-      ]
+      ],
+      "native": {
+        "type": "cntv",
+        "channelId": "btv5"
+      }
     },
     {
       "id": "beijinglocal193",
@@ -3194,22 +3214,32 @@
       "name": "北京生活",
       "province": "北京",
       "aliases": [
-        "北京生活"
+        "北京生活",
+        "BRTV生活"
       ],
       "urls": [
         "https://www.btime.com/btv/btvsy_index?tag=6"
-      ]
+      ],
+      "native": {
+        "type": "cntv",
+        "channelId": "btv7"
+      }
     },
     {
       "id": "beijinglocal195",
       "name": "北京新闻",
       "province": "北京",
       "aliases": [
-        "北京新闻"
+        "北京新闻",
+        "BRTV新闻"
       ],
       "urls": [
         "https://www.btime.com/btv/btvsy_index?tag=7"
-      ]
+      ],
+      "native": {
+        "type": "cntv",
+        "channelId": "btv9"
+      }
     },
     {
       "id": "ningxiagonggong",
@@ -3242,6 +3272,202 @@
         "channelId": "nxwl"
       },
       "catalogueOrigin": "official-supplement"
+    },
+    {
+      "id": "yanbianweishi",
+      "name": "延边卫视",
+      "province": "吉林",
+      "aliases": [
+        "延边卫视",
+        "延边电视台卫视频道"
+      ],
+      "urls": [
+        "https://www.iyb983.cn/cys/"
+      ],
+      "native": {
+        "type": "cntv",
+        "channelId": "yanbian"
+      }
+    },
+    {
+      "id": "chengdunews",
+      "name": "成都新闻综合",
+      "province": "四川",
+      "aliases": [
+        "成都新闻综合",
+        "成都新闻综合频道",
+        "CDTV-1"
+      ],
+      "urls": [
+        "https://web.cdmp.candocloud.cn/wap/show/4845-563.html"
+      ],
+      "native": {
+        "type": "cntv",
+        "channelId": "cdtv1"
+      }
+    },
+    {
+      "id": "chengdupublic",
+      "name": "成都公共",
+      "province": "四川",
+      "aliases": [
+        "成都公共",
+        "成都公共频道",
+        "CDTV-5"
+      ],
+      "urls": [
+        "https://web.cdmp.candocloud.cn/wap/show/4845-559.html"
+      ],
+      "native": {
+        "type": "cntv",
+        "channelId": "cdtv5"
+      }
+    },
+    {
+      "id": "shenzhendushi",
+      "name": "深圳都市",
+      "province": "广东",
+      "aliases": [
+        "深圳都市",
+        "深圳都市频道"
+      ],
+      "urls": [
+        "https://www.sztv.com.cn/dianshi.shtml?id=7868"
+      ],
+      "native": {
+        "type": "sztv",
+        "channelId": "ZwxzUXr"
+      }
+    },
+    {
+      "id": "shenzhenseries",
+      "name": "深圳电视剧",
+      "province": "广东",
+      "aliases": [
+        "深圳电视剧",
+        "深圳电视剧频道"
+      ],
+      "urls": [
+        "https://www.sztv.com.cn/dianshi.shtml?id=7880"
+      ],
+      "native": {
+        "type": "sztv",
+        "channelId": "4azbkoY"
+      }
+    },
+    {
+      "id": "shenzhenmobile",
+      "name": "深圳移动电视",
+      "province": "广东",
+      "aliases": [
+        "深圳移动电视",
+        "深圳移动"
+      ],
+      "urls": [
+        "https://www.sztv.com.cn/dianshi.shtml?id=7869"
+      ],
+      "native": {
+        "type": "sztv",
+        "channelId": "wDF6KJ3"
+      }
+    },
+    {
+      "id": "shenzheninternational",
+      "name": "深圳国际",
+      "province": "广东",
+      "aliases": [
+        "深圳国际",
+        "深圳国际频道"
+      ],
+      "urls": [
+        "https://www.sztv.com.cn/dianshi.shtml?id=7944"
+      ],
+      "native": {
+        "type": "sztv",
+        "channelId": "sztvgjpd"
+      }
+    },
+    {
+      "id": "shenzhenchildren",
+      "name": "深圳少儿",
+      "province": "广东",
+      "aliases": [
+        "深圳少儿",
+        "深圳少儿频道"
+      ],
+      "urls": [
+        "https://www.sztv.com.cn/dianshi.shtml?id=7881"
+      ],
+      "native": {
+        "type": "sztv",
+        "channelId": "1SIQj6s",
+        "required": false
+      }
+    },
+    {
+      "id": "nanjingnews",
+      "name": "南京新闻综合",
+      "province": "江苏",
+      "aliases": [
+        "南京新闻综合",
+        "南京新闻综合频道"
+      ],
+      "urls": [
+        "https://www.nbs.cn/live/?id=109152"
+      ],
+      "native": {
+        "type": "njtv",
+        "channelId": "39:109152"
+      }
+    },
+    {
+      "id": "nanjingeducation",
+      "name": "南京教育科技",
+      "province": "江苏",
+      "aliases": [
+        "南京教育科技",
+        "南京教育科技频道"
+      ],
+      "urls": [
+        "https://www.nbs.cn/live/?id=109153"
+      ],
+      "native": {
+        "type": "njtv",
+        "channelId": "40:109153"
+      }
+    },
+    {
+      "id": "nanjinglife",
+      "name": "南京十八生活",
+      "province": "江苏",
+      "aliases": [
+        "南京十八生活",
+        "南京十八生活频道",
+        "南京十八·生活"
+      ],
+      "urls": [
+        "https://www.nbs.cn/live/?id=110094"
+      ],
+      "native": {
+        "type": "njtv",
+        "channelId": "42:110094"
+      }
+    },
+    {
+      "id": "nanjingculture",
+      "name": "南京文旅纪录",
+      "province": "江苏",
+      "aliases": [
+        "南京文旅纪录",
+        "南京文旅纪录频道"
+      ],
+      "urls": [
+        "https://www.nbs.cn/live/?id=110093"
+      ],
+      "native": {
+        "type": "njtv",
+        "channelId": "43:110093"
+      }
     }
   ],
   "supplementarySources": [

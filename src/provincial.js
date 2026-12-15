@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { OFFICIAL_ADAPTERS } from './official.js';
+import { projectLogo } from './logos.js';
+import { verifyPngLogos } from './source.js';
 import { sourceFailure, transportFailure } from './diagnostics.js';
 export { cztvProgrammes } from './official.js';
 
@@ -93,7 +95,7 @@ export class Provincial {
       if (!dates.length) continue;
       result.push({ id: entry.id, pid: entry.id, name: entry.name, aliases: entry.aliases,
         source: 'provincial', sourceId: entry.native.type, sourceName: adapter.name, sourceUrls: [adapter.source],
-        url: page, logo: '', dates, province: entry.province,
+        url: page, logo: projectLogo(entry.id) ?? '', dates, province: entry.province,
         groupId: 'provincial', group: '省级频道', order: 1000, legacyIds: [],
       });
     }
@@ -120,6 +122,7 @@ export class Provincial {
       if (!this.allowPartial) throw new Error(message + '; refusing a partial publication');
       this.warnings.push({ code: 'provincial-today-coverage', message, available: todayCount, expected: required.length });
     }
+    await verifyPngLogos(result);
     return result;
   }
   programmes(channel, date) { return this.rows.get(channel.id + '/' + date) ?? []; }

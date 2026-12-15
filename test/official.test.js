@@ -9,6 +9,9 @@ import { beijingTime, officialRequest, parseJsonp, cztvProgrammes, jstvProgramme
 import { EpgSources } from '../src/cctv.js';
 import { collect, writeArtifacts, normalize, deduplicate } from '../src/epg.js';
 import { publishDirectory } from '../src/releases.js';
+import { cntvProvincialProgrammes, njtvProgrammes, sztvProgrammes } from '../src/official.js';
+import { projectLogo } from '../src/logos.js';
+import { verifyPngLogos } from '../src/source.js';
 
 const fixtures = Object.fromEntries(await Promise.all([
   ['cztv', 'cztv-112.json'], ['sxtv', 'sxtv-3.jsonp'], ['hebtv', 'hebtv-114.json'], ['jstv', 'jstv-668.json'],
@@ -73,14 +76,68 @@ function mockOfficialNetwork() {
   };
 }
 
-test('province catalogue merges simulcasts, keeps stable IDs and excludes municipal broadcasters', () => {
+test('province catalogue merges simulcasts and only adds verified municipal sources', () => {
   const { channels } = PROVINCIAL_CATALOGUE;
-  assert.equal(channels.length, 227);
+  assert.equal(channels.length, 239);
   assert.equal(channels.filter(c => c.catalogueOrigin === 'official-supplement').length, 2);
   assert.equal(new Set(channels.map(c => c.id)).size, channels.length);
   assert(channels.every(c => /^[a-z][a-z0-9]*$/.test(c.id) && c.urls.length && c.aliases.includes(c.name)));
-  assert(!channels.some(c => /^(深圳|厦门|吉林市|长沙|成都|杭州)/.test(c.name)));
+  assert(!channels.some(c => /^(厦门|吉林市|长沙|杭州)/.test(c.name)));
+  for (const id of ['shenzhendushi', 'chengdunews', 'nanjingnews']) {
+    assert(channels.some(c => c.id === id && c.native && projectLogo(id)));
+  }
   assert(channels.find(c => c.id === 'jiangsuweishi').aliases.includes('江苏卫视4K'));
+});
+
+test('new local sources preserve channel, Beijing day and original programme boundaries', async () => {
+  const date = '2026-12-15', midnight = beijingTime(`${date} 00:00:00`);
+  const checkedUrl = (url, hostname, params) => {
+    const request = new URL(url);
+    assert.equal(request.hostname, hostname);
+    for (const [key, value] of Object.entries(params)) assert.equal(request.searchParams.get(key), String(value));
+  };
+  const cntv = await cntvProvincialProgrammes('btv2', date, { retries: 1, fetchImpl: async url => {
+    checkedUrl(url, 'api.cntv.cn', { c: 'btv2', d: '20261215' });
+    return Response.json({ data: { btv2: { channelName: 'BRTV文艺', list: [{ title: '北京节目', startTime: midnight, endTime: midnight + 61 }] } } });
+  } });
+  assert.equal(cntv[0].et - cntv[0].st, 61);
+  const localRow = { taskId: 39, name: '直播南京', startTime: `${date} 00:00:00`, endTime: `${date} 00:25:01`,
+    start_time: midnight, end_time: midnight + 1501, epgId: 1 };
+  const readNanjing = row => njtvProgrammes('39:109152', date, { fetchImpl: async url => {
+    checkedUrl(url, 'apigateway.nbs.cn', { taskId: 39, contentid: 109152, gettime: midnight + 43200 });
+    return Response.json({ error: 0, data: [row] });
+  } });
+  assert.deepEqual(await readNanjing(localRow), [{ name: '直播南京', st: midnight, et: midnight + 1501, programId: 1 }]);
+  await assert.rejects(readNanjing({ ...localRow, taskId: 40 }), /channel mismatch/);
+  await assert.rejects(readNanjing({ ...localRow, end_time: midnight + 1502 }), /time or date mismatch/);
+
+  let requests = 0;
+  const options = { now: (midnight + 3600) * 1000, cache: new Map(), fetchImpl: async url => {
+    checkedUrl(url, 'hls-api.sztv.com.cn', { channelId: 'ZwxzUXr', daytime: midnight * 1000 });
+    requests++;
+    return Response.json({ id: 'ZwxzUXr', done: 'ok', list: [
+      { daytime: midnight * 1000, programme: [{ s: 60000, t: '开台' }, { s: 60000, t: '第一现场' }, { s: 120000, t: '新闻' }] },
+      { daytime: (midnight - 86400) * 1000, programme: [{ s: 0, t: '前日节目' }] },
+    ] });
+  } };
+  const rows = await sztvProgrammes('ZwxzUXr', date, options);
+  assert.deepEqual(rows.map(row => [row.name, row.st - midnight, row.et - midnight]), [
+    ['开台', 60, 60], ['第一现场', 60, 120], ['新闻', 120, 86400],
+  ]);
+  assert.equal((await sztvProgrammes('ZwxzUXr', '2026-12-14', options))[0].name, '前日节目');
+  assert.deepEqual(await sztvProgrammes('ZwxzUXr', '2026-12-16', options), []);
+  assert.equal(requests, 1);
+});
+
+test('provincial channels publish their verified GitHub PNG logo', async () => {
+  const date = '2026-12-15', start = beijingTime(`${date} 00:00:00`);
+  const entries = PROVINCIAL_CATALOGUE.channels.filter(c => c.id === 'nanjingnews');
+  const source = new Provincial({ dates: [date], today: date, catalogue: { channels: entries }, adapters: {
+    njtv: { name: '南京广电', source: 'https://www.nbs.cn/', programmes: async () => [{ name: '新闻', st: start, et: start + 60 }] },
+  } });
+  const [channel] = await source.channels();
+  assert.equal(channel.logo, projectLogo('nanjingnews'));
+  assert.equal(await verifyPngLogos([channel], { fetchImpl: async () => { throw new Error('Expected bundled logo'); } }), 1);
 });
 
 test('official timestamps and JSONP are parsed without executing remote code', () => {
