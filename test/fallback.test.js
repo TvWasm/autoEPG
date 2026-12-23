@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { FallbackSource, validateSnapshot, loadPublishedFallback, legacySnapshot } from '../src/fallback.js';
 import { collect, writeArtifacts, renderXml } from '../src/epg.js';
+import { projectLogo } from '../src/logos.js';
 
 const date = '2026-10-23', old = '2026-10-22T01:00:00Z';
 const start = Date.parse(date + 'T08:00:00+08:00') / 1000;
@@ -54,6 +55,19 @@ test('discovery outage retains cached channel IDs, cross-midnight real times and
     assert(next.programmes.every(p => p.observedAt === old));
     assert(next.programmes.some(p => p.title === programme.title));
   } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test('a channel restored only from a snapshot uses the current project logo when available', async () => {
+  const cached = [
+    { ...channel, id: 'chongqingweishi', name: '重庆卫视', groupId: 'weishi', logo: 'https://example.com/old.png' },
+    { ...channel, id: 'other', name: 'Other', logo: 'https://example.com/other.png' },
+  ];
+  const data = validateSnapshot({ ...snapshot(), channels: cached,
+    programmes: cached.map(c => ({ ...programme, channel: c.id })) }, date);
+  const adapter = new FallbackSource({ channels: async () => [] }, [data], { dates: [date] });
+  const [chongqing, other] = await adapter.channels();
+  assert.equal(chongqing.logo, projectLogo('chongqingweishi'));
+  assert.equal(other.logo, cached[1].logo);
 });
 
 test('download verifies SHA256, rejects corrupt snapshots and can bootstrap existing published XML assets', async () => {

@@ -1,10 +1,22 @@
 # 频道 PNG 台标
 
-本目录保存从 [wanglindl/TVlogo](https://github.com/wanglindl/TVlogo) 的 [CCTV 图集](https://github.com/wanglindl/TVlogo/blob/main/md/01.md) 下载的原始 PNG，下载日期为 2026-09-09。保留原始像素和透明通道，没有重新绘制、转码或放大。
+本目录保存频道台标的原始 PNG，保留原始像素和透明通道。每张图片的原始 URL、SHA-256、尺寸、大小及频道映射见 [sources.json](sources.json)。
 
-原有 33 张图片覆盖 34 个 CCTV 频道，包括 CCTV1–17、CCTV5+、CCTV4K、CCTV8K 和 13 个专业频道。CCTV16 高清与 4K 共用一枚台标。2026-12-15 新增 46 张 PNG，覆盖部分卫视及北京、成都、南京、深圳等地方频道。新增图片来自 [wanglindl/TVlogo](https://github.com/wanglindl/TVlogo) 和 [CCSH/IPTV](https://github.com/CCSH/IPTV)，逐图链接固定到原始提交。未配置本地图的央视频道使用源站可用台标。
+## 卫视频道
 
-央视台标采用银白渐变、透明背景，原图尺寸为 300 × 180。每张图片的原始 URL、SHA-256、尺寸、大小及频道映射见 [sources.json](sources.json)。
+央视频的部分 PNG 自带中文台名，在频道列表中会与旁边的名称重复。2026-12-23 补齐 23 张透明台标后，央视频卫视分组中的 32 个卫视均使用不附加台名的图标。北京卫视保留 BRTV 字标。吉林卫视的两个频道 ID（`jilinweishi` 和 `ysp610007058`）共用一张图。同组的 CETV1 继续使用央视频原图。
+
+重庆卫视使用 [China-TV-HD-Logo 的无字版](https://github.com/mytv-android/China-TV-HD-Logo/blob/92901159928172f8fb019b026937067d2be89bab/重庆卫视.png)。红蓝螺旋图形已与重庆广电的[播出画面](https://cmsimg.cbg.cn/2026/12/22/26debb877a944d0698b718f61538e8e1.jpeg)核对。其余 22 张取自 [TVlogo 全国卫视图集](https://github.com/wanglindl/TVlogo/blob/fcded1b0301e41c1388bf4663609a1bf684722c3/md/03.md)，其中的重庆卫视仍是旧版。
+
+| 河南卫视 | 重庆卫视 | 江苏卫视 | 东方卫视 | 浙江卫视 | 北京卫视 | 深圳卫视 |
+| --- | --- | --- | --- | --- | --- | --- |
+| <img src="henanweishi.png" height="48" alt="河南卫视"> | <img src="chongqingweishi.png" height="48" alt="重庆卫视"> | <img src="jiangsuweishi.png" height="48" alt="江苏卫视"> | <img src="dongfangweishi.png" height="48" alt="东方卫视"> | <img src="zhejiangweishi.png" height="48" alt="浙江卫视"> | <img src="beijingweishi.png" height="48" alt="北京卫视"> | <img src="shenzhenweishi.png" height="48" alt="深圳卫视"> |
+
+## 其他台标与使用方式
+
+2026-09-09 从 [CCTV 图集](https://github.com/wanglindl/TVlogo/blob/main/md/01.md) 下载的 33 张银白渐变台标尺寸为 300 × 180，覆盖 34 个 CCTV 频道，包括 CCTV1–17、CCTV5+、CCTV4K、CCTV8K 和 13 个专业频道。CCTV16 高清与 4K 共用一枚台标。
+
+2026-12-15 从 [wanglindl/TVlogo](https://github.com/wanglindl/TVlogo) 和 [CCSH/IPTV](https://github.com/CCSH/IPTV) 新增 46 张 PNG，覆盖部分卫视及北京、成都、南京、深圳等地方频道。未配置本地图的央视频道使用源站可用台标。
 
 | CCTV1 | CCTV3 | CCTV16 |
 | --- | --- | --- |

@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { create } from 'xmlbuilder2';
 import { dateKey, windowFor, normalize, deduplicate } from './epg.js';
 import { sourceFailure, errorMessage, transportFailure } from './diagnostics.js';
+import { projectLogo } from './logos.js';
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -113,7 +114,9 @@ export class FallbackSource {
     const merged = new Map(live.map(c => [c.id, { ...c, dates: [...new Set([...c.dates, ...this.dates])] } ]));
     this.rows = new Map();
     for (const snapshot of this.snapshots) {
-      for (const c of snapshot.channels) if (!merged.has(c.id)) merged.set(c.id, { ...c, dates: [...this.dates] });
+      for (const c of snapshot.channels) if (!merged.has(c.id)) {
+        merged.set(c.id, { ...c, logo: projectLogo(c.id) ?? c.logo, dates: [...this.dates] });
+      }
       for (const p of snapshot.programmes) {
         const key = p.channel + '/' + dateKey(p.start);
         if (!this.rows.has(key)) this.rows.set(key, new Map());

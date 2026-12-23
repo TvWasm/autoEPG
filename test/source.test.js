@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import protobuf from 'protobufjs';
 import { EpgSources } from '../src/cctv.js';
-import { Yangshipin, decode, extractChannels, request, pngLogo, channelAliases, verifyPngLogos } from '../src/source.js';
+import { Yangshipin, decode, extractChannels, knownYangshipinChannels, request, pngLogo, channelAliases, verifyPngLogos } from '../src/source.js';
 
 const pageBytes = await readFile(new URL('./fixtures/page.pb', import.meta.url));
 const programmeBytes = await readFile(new URL('./fixtures/programmes.pb', import.meta.url));
@@ -18,7 +18,7 @@ test('decodes real website protobuf responses and discovers 73 channels', () => 
   assert(channels[0].aliases.includes('CCTV-1'));
   assert.equal(channels[0].group, '央视频道');
   assert(channels[0].logo.endsWith('/main/assets/logos/cctv1.png'));
-  assert.equal(new URL(channels.find(c => c.id === 'hunanweishi').logo).hostname, 'resources.yangshipin.cn');
+  assert.equal(new URL(channels.find(c => c.id === 'cetv1').logo).hostname, 'resources.yangshipin.cn');
   assert.equal(channels.find(c => c.name === '湖南卫视').id, 'hunanweishi');
   assert.equal(channels.find(c => c.name === '湖南卫视').group, '卫视频道');
   assert(channels.some(c => c.name === '湖南卫视'));
@@ -26,6 +26,29 @@ test('decodes real website protobuf responses and discovers 73 channels', () => 
   assert.equal(programmes.length, 39);
   assert.equal(programmes[0].st, 1788884105);
   assert.equal(programmes[0].name, '生活早参考-特别节目(生活圈)2026-246');
+});
+
+test('satellite channels use the same bundled PNGs with and without Yangshipin discovery', async () => {
+  const satellites = extractChannels(decode('PageResponse', pageBytes))
+    .filter(c => c.groupId === 'weishi' && c.id !== 'cetv1');
+  const fallback = new Map(knownYangshipinChannels([]).map(c => [c.id, c.logo]));
+  assert.equal(satellites.length, 32);
+  for (const { id, logo } of satellites) {
+    assert(logo.endsWith(`/main/assets/logos/${id}.png`), id);
+    assert.equal(fallback.get(id), logo, id);
+  }
+  assert.equal(await verifyPngLogos(satellites, {
+    fetchImpl: async () => { throw new Error('Satellite logos must be available offline'); },
+  }), satellites.length);
+});
+
+test('the second live Jilin satellite ID shares the bundled logo without merging channels', () => {
+  const page = decode('PageResponse', pageBytes);
+  const module = page.data.feedModuleList.find(m => m.dataTvChannelList?.some(c => c.pid === '600190405'));
+  const jilin = module.dataTvChannelList.find(c => c.pid === '600190405');
+  module.dataTvChannelList.push({ ...jilin, pid: '610007058' });
+  const channels = extractChannels(page);
+  assert.equal(channels.find(c => c.id === 'ysp610007058').logo, channels.find(c => c.id === 'jilinweishi').logo);
 });
 
 test('an incomplete TV page still schedules programme requests for known satellites', async () => {
