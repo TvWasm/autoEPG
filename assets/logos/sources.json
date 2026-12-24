@@ -389,12 +389,12 @@
       "bytes": 23336
     },
     "guangdonglocal21": {
-      "file": "guangdonglocal21.png",
-      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangdong10.png",
-      "sha256": "d33aa382f551e58c40fb1b50455f74910bd8173ef1370738dc26cf171ad999e6",
-      "width": 300,
-      "height": 180,
-      "bytes": 20194
+      "file": "dawanquweishi.png",
+      "sourceUrl": "https://img.gdtv.cn/image/202212/0.04559548741050467651fbecf64d4705c1fOSS1670410624.png",
+      "sha256": "b7b4bb164af983135fe8fd8526cb83f15d634a9d18d4f8e357fc4a1195d2b197",
+      "width": 100,
+      "height": 100,
+      "bytes": 5755
     },
     "guangdonglocal23": {
       "file": "guangdonglocal23.png",
@@ -717,12 +717,12 @@
       "bytes": 39241
     },
     "hainanweishi": {
-      "file": "hainanweishi.png",
-      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Hainan.png",
-      "sha256": "dfc27c84e9e8c7eb97c88ccc864136050a81f61ad2661fe2049332a6b9e60767",
-      "width": 300,
-      "height": 180,
-      "bytes": 36620
+      "file": "hainanweishihd.png",
+      "sourceUrl": "https://raw.githubusercontent.com/mytv-android/China-TV-HD-Logo/92901159928172f8fb019b026937067d2be89bab/%E6%B5%B7%E5%8D%97%E5%8D%AB%E8%A7%86.png",
+      "sha256": "9bfdf4e3efb7ed45a2e6a7dfa227737995e4d5b5b0a7061cc677c4a3cba300ee",
+      "width": 640,
+      "height": 640,
+      "bytes": 227363
     },
     "hebeiweishi": {
       "file": "hebeiweishi.png",
@@ -835,6 +835,904 @@
       "width": 300,
       "height": 180,
       "bytes": 8383
+    },
+    "ysp600001802": {
+      "file": "cctv6.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/main/img/CCTV6.png",
+      "sha256": "b6fed12f1372ccf3e2ea9ac27038e5c4610fb2981f1db5f82aa7e5645d04235f",
+      "width": 300,
+      "height": 180,
+      "bytes": 22440
+    },
+    "cetv1": {
+      "file": "cetv1.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/CETV1.png",
+      "sha256": "d17cf417a0e12606af1f970fd4d4742f03a96e70a5f2972e87ea5559b2632c03",
+      "width": 300,
+      "height": 180,
+      "bytes": 17861
+    },
+    "cgtnyingyu": {
+      "file": "cgtnyingyu.png",
+      "sourceUrl": "https://resources.yangshipin.cn/assets/oms/image/202306/a72dff758ca1c17cd0ecc8cedc11b893d208f409d5e6302faa0e9d298848abc3.png",
+      "sha256": "a72dff758ca1c17cd0ecc8cedc11b893d208f409d5e6302faa0e9d298848abc3",
+      "width": 144,
+      "height": 72,
+      "bytes": 2155
+    },
+    "cgtnfayu": {
+      "file": "cgtnfayu.png",
+      "sourceUrl": "https://resources.yangshipin.cn/assets/oms/image/202306/a8d0046a47433d952bf6ed17062deb8bd2184ba9aec0f7781df6bf9487a3ffcf.png",
+      "sha256": "a8d0046a47433d952bf6ed17062deb8bd2184ba9aec0f7781df6bf9487a3ffcf",
+      "width": 144,
+      "height": 72,
+      "bytes": 4118
+    },
+    "cgtneyu": {
+      "file": "cgtneyu.png",
+      "sourceUrl": "https://resources.yangshipin.cn/assets/oms/image/202306/bf0a820893cbaf20dd0333e27042e1ef9c8806e5b602b6a8c95af399db0bc77a.png",
+      "sha256": "bf0a820893cbaf20dd0333e27042e1ef9c8806e5b602b6a8c95af399db0bc77a",
+      "width": 144,
+      "height": 72,
+      "bytes": 3925
+    },
+    "cgtnalayu": {
+      "file": "cgtnalayu.png",
+      "sourceUrl": "https://resources.yangshipin.cn/assets/oms/image/202306/2e44e2aa3e7a1cedf07fd0ae59fe69e86a60a2632660a006e3e9e7397b2d107e.png",
+      "sha256": "2e44e2aa3e7a1cedf07fd0ae59fe69e86a60a2632660a006e3e9e7397b2d107e",
+      "width": 144,
+      "height": 72,
+      "bytes": 3493
+    },
+    "cgtnxiyu": {
+      "file": "cgtnxiyu.png",
+      "sourceUrl": "https://resources.yangshipin.cn/assets/oms/image/202309/7c337e3dbe64402ec7e4678a619a4a6d95144e42f35161181ff78e143b7cf67a.png",
+      "sha256": "7c337e3dbe64402ec7e4678a619a4a6d95144e42f35161181ff78e143b7cf67a",
+      "width": 144,
+      "height": 72,
+      "bytes": 3900
+    },
+    "cgtnjilu": {
+      "file": "cgtnjilu.png",
+      "sourceUrl": "https://resources.yangshipin.cn/assets/oms/image/202309/74d3ac436a7e374879578de1d87a941fbf566d39d5632b027c5097891ed32bd5.png",
+      "sha256": "74d3ac436a7e374879578de1d87a941fbf566d39d5632b027c5097891ed32bd5",
+      "width": 144,
+      "height": 72,
+      "bytes": 3471
+    },
+    "fujianlocal9": {
+      "file": "fujianlocal9.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Fujian1.png",
+      "sha256": "63fc0c406af747d7721631cd1131cd4093872da5360d4332b73d342c6d9fe893",
+      "width": 300,
+      "height": 180,
+      "bytes": 31114
+    },
+    "fujianlocal10": {
+      "file": "fujianlocal10.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Fujian3.png",
+      "sha256": "556d38d2f1a644541c03893b141c5d2d2e3dbe88ad61b8e5f149c1788a6340c5",
+      "width": 300,
+      "height": 180,
+      "bytes": 31120
+    },
+    "fujianlocal11": {
+      "file": "fujianlocal11.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E7%A6%8F%E5%BB%BA%E6%96%87%E4%BD%93%E9%A2%91%E9%81%93.png",
+      "sha256": "5965c7b54da5f21a6184859733a012ad7a3b0c3bb84316665985c28ecc70caba",
+      "width": 524,
+      "height": 224,
+      "bytes": 61947
+    },
+    "fujianlocal12": {
+      "file": "fujianlocal12.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Fujian8.png",
+      "sha256": "43da13b36846b8c896a906f3288fb4958bd8ac7aa5784740700be41fc43661ca",
+      "width": 300,
+      "height": 180,
+      "bytes": 29970
+    },
+    "fujianlocal13": {
+      "file": "fujianlocal13.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E7%A6%8F%E5%BB%BA%E4%B9%A1%E6%9D%91%E6%8C%AF%E5%85%B4%E5%85%AC%E5%85%B1%E9%A2%91%E9%81%93.png",
+      "sha256": "2a64702c3100a641630b4f87a3db3cddf3a4543bae8967db4d741e888a5d4d75",
+      "width": 524,
+      "height": 224,
+      "bytes": 83057
+    },
+    "fujianlocal14": {
+      "file": "fujianlocal14.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Fujian4.png",
+      "sha256": "a7d8e1eb300cf443113c8f63bb05b23ec9e6827d54ee30f17a98c2dc713f792f",
+      "width": 300,
+      "height": 180,
+      "bytes": 28002
+    },
+    "fujianlocal15": {
+      "file": "fujianlocal15.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Fujian5.png",
+      "sha256": "63d228fb7bbe14f149d15eb13ab9ddf39f1f288af1fccc60089859e1ad0f173f",
+      "width": 300,
+      "height": 180,
+      "bytes": 39550
+    },
+    "fujianlocal16": {
+      "file": "fujianlocal16.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Fujian6.png",
+      "sha256": "27d5177b112f958994fb6df4cff01b3c8f84ae9aa42150cc19bf2f966030b8df",
+      "width": 300,
+      "height": 180,
+      "bytes": 31608
+    },
+    "guangdonglocal22": {
+      "file": "guangdonglocal22.png",
+      "sourceUrl": "https://img.gdtv.cn/image/202010/0.23111170517279023101fbecf64d4705c1fOSS1603782647.png",
+      "sha256": "97b1486a8c3a1565140c6c5f2811861287e6808a04e6697feb56822864233891",
+      "width": 100,
+      "height": 100,
+      "bytes": 5742
+    },
+    "guangdonglocal24": {
+      "file": "guangdonglocal24.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangdong4.png",
+      "sha256": "9d482874a23afddcce81cb6981c1b7597fa1bb10b8bcb0ae2747f6315c989b4f",
+      "width": 300,
+      "height": 180,
+      "bytes": 22652
+    },
+    "guangdonglocal29": {
+      "file": "guangdonglocal29.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangdong15.png",
+      "sha256": "6847e406b8492264d394c4e557253d6f2301b906ae8fae931b47b205554ef301",
+      "width": 300,
+      "height": 180,
+      "bytes": 26194
+    },
+    "guangdonglocal30": {
+      "file": "guangdonglocal30.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E5%B9%BF%E4%B8%9C%E7%BB%8F%E5%85%B8%E5%89%A7A.png",
+      "sha256": "8c629e79e29f7cfe56cea49cc0a449280227f63d6c2d0aacdd4b055e96852a19",
+      "width": 810,
+      "height": 380,
+      "bytes": 98761
+    },
+    "guangdonglocal31": {
+      "file": "guangdonglocal31.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E5%B9%BF%E4%B8%9C%E7%BA%AA%E5%BD%95%E7%89%87A.png",
+      "sha256": "9918bbbdce520f2120be12cf743c6d413f2ec7ef27b4124a2ece1ddbc0eadd75",
+      "width": 810,
+      "height": 380,
+      "bytes": 94621
+    },
+    "guangdonglocal32": {
+      "file": "guangdonglocal32.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E5%B9%BF%E4%B8%9C%E7%94%9F%E6%B4%BBA.png",
+      "sha256": "9567ff3098f3e2d55524eef490442eefc8e723a1237c03944f77736a8703eabc",
+      "width": 800,
+      "height": 370,
+      "bytes": 94870
+    },
+    "guangdonglocal33": {
+      "file": "guangdonglocal33.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E5%B9%BF%E4%B8%9C%E5%81%A5%E5%BA%B7A.png",
+      "sha256": "97320040bc9a61030287c67c3fa54a3005aa73e13afb026c1413f4832c100bee",
+      "width": 750,
+      "height": 350,
+      "bytes": 90958
+    },
+    "guangdonglocal34": {
+      "file": "guangdonglocal34.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangdong13.png",
+      "sha256": "0a13daccdf146da8e630ae19c1fc9c09009e60a299f876dae18bbf1f2b7a96c5",
+      "width": 300,
+      "height": 180,
+      "bytes": 26456
+    },
+    "guangxilocal36": {
+      "file": "guangxilocal36.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangxi2.png",
+      "sha256": "a9dc743ad7dba2490d58a378ff76120e3d54760d7737c9d37d25efc2fbdaa633",
+      "width": 300,
+      "height": 180,
+      "bytes": 27938
+    },
+    "guangxilocal37": {
+      "file": "guangxilocal37.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangxi3.png",
+      "sha256": "8a91bf47b1bd9eda18f910658b15b160cffd609e3114d473e30396587ecd9b64",
+      "width": 300,
+      "height": 180,
+      "bytes": 26975
+    },
+    "guangxilocal38": {
+      "file": "guangxilocal38.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangxi4.png",
+      "sha256": "fc05aeda39b552fd9b29d54063815d601c5cf325ee4c7aee8350ea307f3735ed",
+      "width": 300,
+      "height": 180,
+      "bytes": 28252
+    },
+    "guangxilocal39": {
+      "file": "guangxilocal39.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangxi1.png",
+      "sha256": "7032492720a37751e191c41fb453977aa4dc27c811b2f07f402c05f28ffcc4da",
+      "width": 300,
+      "height": 180,
+      "bytes": 27596
+    },
+    "guangxilocal40": {
+      "file": "guangxilocal40.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangxi5.png",
+      "sha256": "e8a30922a6dad2356d086f3f5e2eb0091ebf1ee8dc476162d313f0a83b1a2b61",
+      "width": 300,
+      "height": 180,
+      "bytes": 26928
+    },
+    "guangxilocal41": {
+      "file": "guangxilocal41.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E5%B9%BF%E8%A5%BF%E7%A7%BB%E5%8A%A8%E7%94%B5%E8%A7%86.png",
+      "sha256": "b658da124bc736cb6ae6fef8192e9f6987059c54b32930e853a455394105f2f2",
+      "width": 242,
+      "height": 150,
+      "bytes": 17010
+    },
+    "hainanlocal49": {
+      "file": "hainanlocal49.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Hainan2.png",
+      "sha256": "12fa688ca3fbeeb9d7ef0f8a9bc9b44be1c9a522798d8a501fb4ea8bedc827cc",
+      "width": 300,
+      "height": 180,
+      "bytes": 40770
+    },
+    "hainanlocal50": {
+      "file": "hainanlocal50.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Hainan3.png",
+      "sha256": "0e777c00b00a0886e77d92ce0fb223f860909c19b13fdd21f8a54a9b07b6ae8f",
+      "width": 300,
+      "height": 180,
+      "bytes": 40524
+    },
+    "hainanlocal51": {
+      "file": "hainanlocal51.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Hainan4.png",
+      "sha256": "42810a4876c11308e121debc5d7e540af99ad3aac34d2e94a7bee2f41eacb43b",
+      "width": 300,
+      "height": 180,
+      "bytes": 41458
+    },
+    "hainanlocal52": {
+      "file": "hainanlocal52.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Hainan5.png",
+      "sha256": "db6de69c21acae7cc3dab762665d2e2affeab942648e3c62e0a9f895f9c8aace",
+      "width": 300,
+      "height": 180,
+      "bytes": 39602
+    },
+    "hainanlocal53": {
+      "file": "hainanlocal53.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%B5%B7%E5%8D%97%E8%87%AA%E8%B4%B8.png",
+      "sha256": "63da8850e7054c821b99bdd5a2e4e2bedd046de0b2a3c9ac5643c9ea323ba4e5",
+      "width": 579,
+      "height": 164,
+      "bytes": 85235
+    },
+    "hebeilocal54": {
+      "file": "hebeilocal54.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Hebei1.png",
+      "sha256": "68a09d1974e3bcda87d45c825599451784735b1dc764d8ac0ef06e1a96eac3b6",
+      "width": 300,
+      "height": 180,
+      "bytes": 22371
+    },
+    "hebeilocal55": {
+      "file": "hebeilocal55.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Hebei2.png",
+      "sha256": "a43a44f766c7418e3d7c8ecd312985c5cd092fce7c97178fd21d04cf538500d7",
+      "width": 300,
+      "height": 180,
+      "bytes": 22433
+    },
+    "hebeilocal56": {
+      "file": "hebeiweishi.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Hebei.png",
+      "sha256": "df887eb052a62e6592f06f04d4d0cdd13c47a2d245ccda2333c7c74a77c21ceb",
+      "width": 300,
+      "height": 180,
+      "bytes": 12378
+    },
+    "hebeilocal57": {
+      "file": "hebeilocal57.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Hebei4.png",
+      "sha256": "8a1b54b9b3d3ed90e2a8b04e5ded34c03f9d24dbc5942f7a89c0323809afa209",
+      "width": 300,
+      "height": 180,
+      "bytes": 22575
+    },
+    "hebeilocal58": {
+      "file": "hebeilocal58.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%B2%B3%E5%8C%97%E4%B8%89%E5%86%9C%E9%A2%91%E9%81%93.png",
+      "sha256": "ddb1f3e3f1b95ee1ed29011df5553460f637d75f94e0896d6dedf798cf52c63d",
+      "width": 200,
+      "height": 200,
+      "bytes": 49662
+    },
+    "hebeilocal59": {
+      "file": "hebeilocal59.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%B2%B3%E5%8C%97%E4%B8%89%E4%BD%B3%E8%B4%AD%E7%89%A9%E9%A2%91%E9%81%93.png",
+      "sha256": "fc3cc5d2812bc4858ec11e6fe33012663d0e016dbf8a7f42b1ef384fad443848",
+      "width": 524,
+      "height": 264,
+      "bytes": 53453
+    },
+    "henanlocal61": {
+      "file": "henanlocal61.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Henan6.png",
+      "sha256": "1cc72167a51dda412c2ade16275b96b3d5d52ebe8495102733a7e6567c3aa0df",
+      "width": 300,
+      "height": 180,
+      "bytes": 36076
+    },
+    "henanlocal62": {
+      "file": "henanlocal62.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Henan1.png",
+      "sha256": "3b913987573620aa90835ec1999df35d635dfe1f62251598b47da8b5cceb08e6",
+      "width": 300,
+      "height": 180,
+      "bytes": 35460
+    },
+    "henanlocal63": {
+      "file": "henanlocal63.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Henan2.png",
+      "sha256": "744d5417ba27bf2bf64c9f574ca4b0936e83a921f325e7af731cd63123f3e5da",
+      "width": 300,
+      "height": 180,
+      "bytes": 35250
+    },
+    "henanlocal64": {
+      "file": "henanlocal64.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%B2%B3%E5%8D%97%E6%A2%A8%E5%9B%AD%E9%A2%91%E9%81%93.png",
+      "sha256": "4e4c29f4f3570a6f17989be36f552592da45e8432b7b3b23844c62575bfe1205",
+      "width": 600,
+      "height": 200,
+      "bytes": 93339
+    },
+    "henanlocal65": {
+      "file": "henanlocal65.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Henan3.png",
+      "sha256": "f699bda524e365807f0e1b2e76639d4fead0db571a234d7ae0d6262215e6cdf6",
+      "width": 300,
+      "height": 180,
+      "bytes": 36225
+    },
+    "henanlocal66": {
+      "file": "henanlocal66.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Henan7.png",
+      "sha256": "2178bd4b7c61501d68560380c945dece915a49abe0c37b1612a5e0fdba44ce94",
+      "width": 300,
+      "height": 180,
+      "bytes": 35836
+    },
+    "henanlocal67": {
+      "file": "henanlocal67.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Henan8.png",
+      "sha256": "4d31e45383e95dd8d94b47d7fffd582ce08d99ba379aed3245d30820e4f32437",
+      "width": 300,
+      "height": 180,
+      "bytes": 36117
+    },
+    "henanlocal68": {
+      "file": "henanlocal68.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Henan4.png",
+      "sha256": "7c202d93225952566b59bfab567bc1b87a16f05f475404eee2d83700b4996914",
+      "width": 300,
+      "height": 180,
+      "bytes": 32811
+    },
+    "henanlocal69": {
+      "file": "henanlocal69.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%B2%B3%E5%8D%97%E6%96%87%E7%89%A9%E5%AE%9D%E5%BA%93.png",
+      "sha256": "064c60c57cbd148535dad4e1137d24354441ff027cda974ae9a3f1635ba578c1",
+      "width": 210,
+      "height": 210,
+      "bytes": 30671
+    },
+    "henanlocal70": {
+      "file": "henanlocal70.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%B2%B3%E5%8D%97%E6%AD%A6%E6%9C%AF%E4%B8%96%E7%95%8C.png",
+      "sha256": "aea64e2b337df246ee329d2cf46f904571f912b7471b6d8a657b484a81b5f2b1",
+      "width": 366,
+      "height": 244,
+      "bytes": 41484
+    },
+    "henanlocal71": {
+      "file": "henanlocal71.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%B2%B3%E5%8D%97%E7%9D%9B%E5%BD%A9%E4%B8%AD%E5%8E%9F.png",
+      "sha256": "3ce674a9caa56334b29dfc267c78cb535cdadb3cb344157f3147ca935bb33dcb",
+      "width": 1788,
+      "height": 582,
+      "bytes": 85516
+    },
+    "henanlocal72": {
+      "file": "henanlocal72.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E5%9B%BD%E5%AD%A6%E9%A2%91%E9%81%93.png",
+      "sha256": "8f4d2ba81841e5400cc9448ec73fa76044a245940c8ddb0c7498933cc7075266",
+      "width": 210,
+      "height": 210,
+      "bytes": 26064
+    },
+    "jiangsulocal99": {
+      "file": "jiangsulocal99.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Jiangsu2.png",
+      "sha256": "37bbb877a885b59586cb513cacfb04cf3625f79315cce471cb7cb585f1253740",
+      "width": 300,
+      "height": 180,
+      "bytes": 33775
+    },
+    "jiangsulocal100": {
+      "file": "jiangsulocal100.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Jiangsu3.png",
+      "sha256": "ddf675dd474db483b89610b4775fa383efc52c0f5b7a289a8df13efbd0c2a1af",
+      "width": 300,
+      "height": 180,
+      "bytes": 34173
+    },
+    "jiangsulocal101": {
+      "file": "jiangsulocal101.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Jiangsu4.png",
+      "sha256": "63ae632373f047825964345b633e8e31bc1a6bad962c300a9433a73d33b6e766",
+      "width": 300,
+      "height": 180,
+      "bytes": 34864
+    },
+    "jiangsulocal102": {
+      "file": "jiangsulocal102.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%B1%9F%E8%8B%8F%E6%96%B0%E9%97%BB.png",
+      "sha256": "24b1d7fc6943879f07a445c71f8a651a9fede50a4095fcfc0cbf4161efa88782",
+      "width": 633,
+      "height": 300,
+      "bytes": 77644
+    },
+    "jiangsulocal103": {
+      "file": "jiangsulocal103.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Jiangsu7.png",
+      "sha256": "f1760a1d4e575cb5a3d5d48db0a9d05fc2037a0cc2c5294f6f417ff73efb07ab",
+      "width": 300,
+      "height": 180,
+      "bytes": 34487
+    },
+    "jiangsulocal104": {
+      "file": "jiangsulocal104.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Jiangsu5.png",
+      "sha256": "06c186d835cd24e2aa13a941f1dc3cb14575a70aa95cdde05aa63b47ead3c408",
+      "width": 300,
+      "height": 180,
+      "bytes": 33455
+    },
+    "jiangsulocal105": {
+      "file": "jiangsulocal105.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Jiangsu6.png",
+      "sha256": "244c80609977d98209327994e78a3dec7d2eb1bf99eb149352722aaecfe4405a",
+      "width": 300,
+      "height": 180,
+      "bytes": 33575
+    },
+    "jiangsulocal106": {
+      "file": "jiangsulocal106.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E4%BC%98%E6%BC%AB%E5%8D%A1%E9%80%9A1.png",
+      "sha256": "55589bd433f735a7cfc33e676cfbd058ad8f20d44340d18b66ba390700d3c8df",
+      "width": 239,
+      "height": 237,
+      "bytes": 60300
+    },
+    "qinghailocal114": {
+      "file": "qinghailocal114.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Qinghai1.png",
+      "sha256": "14c1c089b0ecb38cc7f0d572d99acaf1344524e5ed38bb9567695d71479dd6ad",
+      "width": 300,
+      "height": 180,
+      "bytes": 38897
+    },
+    "qinghailocal115": {
+      "file": "qinghailocal115.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Qinghai2.png",
+      "sha256": "0cf33b04e296ffa97267dfd208149487b67756079a10bac4465a8f45149bb935",
+      "width": 300,
+      "height": 180,
+      "bytes": 37976
+    },
+    "shandonglocal116": {
+      "file": "shandonglocal116.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shandong1.png",
+      "sha256": "5b1034cd539e973a7f7d96492367b9d7a93288c205bdcdc3112350c5c14d0203",
+      "width": 300,
+      "height": 180,
+      "bytes": 31775
+    },
+    "shandonglocal117": {
+      "file": "shandonglocal117.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shandong2.png",
+      "sha256": "2d1758580fc79684df998ca5fca5d0de9ecf4e29c85c6af003eda3b8e693eea9",
+      "width": 300,
+      "height": 180,
+      "bytes": 31945
+    },
+    "shandonglocal118": {
+      "file": "shandonglocal118.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shandong8.png",
+      "sha256": "d4301b49f973d1c9673d255cc322fa3a046e0fe5660aa725766d993ca53f1f29",
+      "width": 300,
+      "height": 180,
+      "bytes": 31655
+    },
+    "shandonglocal119": {
+      "file": "shandonglocal119.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shandong7.png",
+      "sha256": "663cde6e38eb3ecb05fc35c405375920d7c05c0cd5bf0a9908844ac6c5bf09e7",
+      "width": 300,
+      "height": 180,
+      "bytes": 32232
+    },
+    "shandonglocal120": {
+      "file": "shandonglocal120.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shandong4.png",
+      "sha256": "0f944e168ea883501a6b72272c9bf940cea2bf3343436df7fffc17cbe317f4ad",
+      "width": 300,
+      "height": 180,
+      "bytes": 32305
+    },
+    "shandonglocal121": {
+      "file": "shandonglocal121.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shandong3.png",
+      "sha256": "26727665b6fc32fd1d9ae27d7906166ce17ea16eea80b5b0c2d388925be51fce",
+      "width": 300,
+      "height": 180,
+      "bytes": 33232
+    },
+    "shandonglocal122": {
+      "file": "shandonglocal122.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shandong6.png",
+      "sha256": "fbb87ef8958a438aa35400083fef5e2e0422ac0c16e6f3528a00359f28b0041f",
+      "width": 300,
+      "height": 180,
+      "bytes": 32964
+    },
+    "shandonglocal123": {
+      "file": "shandonglocal123.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shandong5.png",
+      "sha256": "2c9a26c01ff0fbce6c9e3c5f349c6995d8dc024ff8ccd099ed8f4601e1cd28e1",
+      "width": 300,
+      "height": 180,
+      "bytes": 31162
+    },
+    "shanxilocal125": {
+      "file": "shanxilocal125.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shanxi_1.png",
+      "sha256": "a60bbf4efb647cb796ed9e02dc1b8a79253f9b00a08af8aa93e669ffb30f5cef",
+      "width": 300,
+      "height": 180,
+      "bytes": 23313
+    },
+    "shanxilocal126": {
+      "file": "shanxilocal126.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shanxi_2.png",
+      "sha256": "2d314212ae41592d26e71da58a9a008bc48587496b163b8687124597747121a5",
+      "width": 300,
+      "height": 180,
+      "bytes": 23064
+    },
+    "shanxilocal127": {
+      "file": "shanxilocal127.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shanxi_3.png",
+      "sha256": "d738bf55778c37b123ac71378731d33ab99e69ebecd16bcab99bd2e372f2f8c0",
+      "width": 300,
+      "height": 180,
+      "bytes": 21628
+    },
+    "shanxilocal128": {
+      "file": "shanxilocal128.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E5%B1%B1%E8%A5%BF%E6%96%87%E4%BD%93%E7%94%9F%E6%B4%BB.png",
+      "sha256": "3b9bfae19e6a08c103c130b31c89ace6c18a22c12347bd2496321468ffca0051",
+      "width": 300,
+      "height": 180,
+      "bytes": 18172
+    },
+    "shaanxilocal129": {
+      "file": "shaanxilocal129.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shanxi1.png",
+      "sha256": "ae2f84096cf9f43b3c9ecf85243adb91cbb106de5590110836e0180e3f2bdd36",
+      "width": 300,
+      "height": 180,
+      "bytes": 28802
+    },
+    "shaanxilocal130": {
+      "file": "shaanxilocal130.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shanxi2.png",
+      "sha256": "78e908d348e29aa0867f120a8ccfdd94d5be14ba94d2318aeb061bf0ebff64a8",
+      "width": 300,
+      "height": 180,
+      "bytes": 24508
+    },
+    "shaanxilocal131": {
+      "file": "shaanxilocal131.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E9%99%95%E8%A5%BF%E9%93%B6%E9%BE%84.png",
+      "sha256": "2ddc4fb22629e30549e8425d3ac94877aeef55dc19555d122cccd2b7585d1191",
+      "width": 300,
+      "height": 180,
+      "bytes": 28080
+    },
+    "shaanxilocal132": {
+      "file": "shaanxilocal132.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E9%99%95%E8%A5%BF%E7%A7%A6%E8%85%94.png",
+      "sha256": "a65dda7cb2e5713212e89fd7258b0ad8cbe8d6ea18bc3e04c6a2fdfb8a246f42",
+      "width": 300,
+      "height": 180,
+      "bytes": 27494
+    },
+    "shaanxilocal133": {
+      "file": "shaanxilocal133.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shanxi6.png",
+      "sha256": "c4bc067dc5d8872b319fbf6291f69f948108e4e0ddc5d011e2e9c2011055a657",
+      "width": 300,
+      "height": 180,
+      "bytes": 27528
+    },
+    "shaanxilocal134": {
+      "file": "shaanxilocal134.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Nonglin.png",
+      "sha256": "a61b092b4bc2cae75659d095d73e62ab44da602c591b3db8d748c7a420bdef92",
+      "width": 300,
+      "height": 180,
+      "bytes": 34157
+    },
+    "shaanxilocal135": {
+      "file": "shaanxilocal135.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E9%99%95%E8%A5%BF%E7%A7%BB%E5%8A%A8B.png",
+      "sha256": "155009f6946828f4a34c0d8ec6a3798e1503b22a5b940d4ec349ce612ce40ce6",
+      "width": 700,
+      "height": 500,
+      "bytes": 65533
+    },
+    "shanghailocal136": {
+      "file": "shanghailocal136.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shanghai1.png",
+      "sha256": "657639361eceb1011708dadf409f18344d36c1d5aab97dc52367475ca4ee9712",
+      "width": 300,
+      "height": 180,
+      "bytes": 20095
+    },
+    "shanghailocal137": {
+      "file": "shanghailocal137.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shanghai2.png",
+      "sha256": "b5087633e5770bd3f5938224020fe45d676dd2d1894978c0264ea78c0b78aeb4",
+      "width": 300,
+      "height": 180,
+      "bytes": 20236
+    },
+    "shanghailocal138": {
+      "file": "shanghailocal138.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E7%AC%AC%E4%B8%80%E8%B4%A2%E7%BB%8F.png",
+      "sha256": "86fcd61f8304c338d034709b762be6a2fda9e9b37d0cf18454cf46cb34104c7c",
+      "width": 300,
+      "height": 180,
+      "bytes": 8698
+    },
+    "shanghailocal139": {
+      "file": "shanghailocal139.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E5%93%88%E5%93%88%E7%82%AB%E5%8A%A81.png",
+      "sha256": "1845f50ed6a0cc48315723490de073226011c2e0c6fe3f9908e9b61b39593407",
+      "width": 285,
+      "height": 283,
+      "bytes": 24048
+    },
+    "shanghailocal140": {
+      "file": "shanghailocal140.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shanghai5.png",
+      "sha256": "e140654692de529b5240fd0a1150923aa1a2426d4043a7f17033db637464d637",
+      "width": 300,
+      "height": 180,
+      "bytes": 19769
+    },
+    "shanghailocal141": {
+      "file": "shanghailocal141.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E4%B8%8A%E6%B5%B7%E9%AD%94%E9%83%BD%E7%9C%BC.png",
+      "sha256": "e6b57e982f5c28f3ad040b10aa13e2b11d7579a4b9330d4556705346d814a9d9",
+      "width": 182,
+      "height": 180,
+      "bytes": 31347
+    },
+    "shanghailocal142": {
+      "file": "shanghailocal142.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%96%B0%E7%BA%AA%E5%AE%9E.png",
+      "sha256": "2cf79d56222e0e794bb18ada0209aa7d998731b6a514b616e12523b1db7baca7",
+      "width": 400,
+      "height": 200,
+      "bytes": 33375
+    },
+    "xinjianglocal143": {
+      "file": "xinjianglocal143.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%96%B0%E7%96%862.png",
+      "sha256": "c94d9189c40992d23107c970e5afcf826eeb2359491839ec443f4c2a04c6d63a",
+      "width": 300,
+      "height": 190,
+      "bytes": 30366
+    },
+    "xinjianglocal144": {
+      "file": "xinjianglocal144.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%96%B0%E7%96%863.png",
+      "sha256": "81fdf37ee13ca980febc30f6eefefb59c3592169e35a16719cfc2f331de536aa",
+      "width": 308,
+      "height": 210,
+      "bytes": 41163
+    },
+    "xinjianglocal145": {
+      "file": "xinjianglocal145.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%96%B0%E7%96%864.png",
+      "sha256": "07cc0d77d7c83ee1b12733a748af87bcada99a583b9c5cf86cbc62fddbad75db",
+      "width": 300,
+      "height": 210,
+      "bytes": 33581
+    },
+    "xinjianglocal146": {
+      "file": "xinjianglocal146.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%96%B0%E7%96%865.png",
+      "sha256": "1d04529a3125abc751b289c2839c005fee0cee7c16d0a649ca57b5667be6f4d1",
+      "width": 308,
+      "height": 210,
+      "bytes": 40566
+    },
+    "xinjianglocal147": {
+      "file": "xinjianglocal147.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%96%B0%E7%96%868.png",
+      "sha256": "5ddf67eb4c20acddc5ce128cd3942bd15c20a19aa6600a106124ce20cf7a92d8",
+      "width": 436,
+      "height": 285,
+      "bytes": 75293
+    },
+    "xinjianglocal149": {
+      "file": "xinjianglocal149.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%96%B0%E7%96%867.png",
+      "sha256": "05a55530606381cea39c5d4640a512d6798f980c8800063d7226846091467d50",
+      "width": 300,
+      "height": 210,
+      "bytes": 35770
+    },
+    "yunnanlocal152": {
+      "file": "yunnanlocal152.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E4%BA%91%E5%8D%97%E5%BA%B7%E6%97%85.png",
+      "sha256": "31fd63a19d0b86d91287c460342f35079ec32ac33e350398945180afd4ef2386",
+      "width": 320,
+      "height": 152,
+      "bytes": 75427
+    },
+    "yunnanlocal154": {
+      "file": "yunnanlocal154.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%BE%9C%E6%B9%84%E5%9B%BD%E9%99%85%E5%8D%AB%E8%A7%86.png",
+      "sha256": "7948e892f9c4aedf49c1150b7685e1c40ca067b7083032d867e3fa2b9d9ebf84",
+      "width": 211,
+      "height": 211,
+      "bytes": 29155
+    },
+    "zhejianglocal155": {
+      "file": "zhejianglocal155.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Zhejiang1.png",
+      "sha256": "8d0cd0eeefb1c33a3eb159a2a8482b6083dda3df1cd54a416caf2d931b716460",
+      "width": 300,
+      "height": 180,
+      "bytes": 22303
+    },
+    "zhejianglocal156": {
+      "file": "zhejianglocal156.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Zhejiang2.png",
+      "sha256": "4b43945bdbdb342155e941f7218e575ef3ce83ebf1ee3b192a946307f1b9203a",
+      "width": 300,
+      "height": 180,
+      "bytes": 32631
+    },
+    "zhejianglocal157": {
+      "file": "zhejianglocal157.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%B5%99%E6%B1%9F%E6%95%99%E7%A7%91%E5%BD%B1%E8%A7%86.png",
+      "sha256": "90226451f2b58034e7adee56bf69344e584c43af6488234c48e77319bfe1a554",
+      "width": 300,
+      "height": 300,
+      "bytes": 33332
+    },
+    "zhejianglocal158": {
+      "file": "zhejianglocal158.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Zhejiang4.png",
+      "sha256": "9144da9e7e94c9e7eea21c3c4a1eba600bb549505f7783fa2f9c736bb48427ff",
+      "width": 300,
+      "height": 180,
+      "bytes": 27543
+    },
+    "zhejianglocal159": {
+      "file": "zhejianglocal159.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%B5%99%E6%B1%9F%E6%96%B0%E9%97%BB.png",
+      "sha256": "e18953fa56b63b56d59f5d14f4efb592475d04ab2b23c26e99739c94984e2e25",
+      "width": 1000,
+      "height": 1000,
+      "bytes": 31187
+    },
+    "zhejianglocal160": {
+      "file": "zhejianglocal160.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Zhejiang6.png",
+      "sha256": "033a029c2537bf3f1251c101380c722f1c15aa3cc3331e1fffa0ffeffc36735f",
+      "width": 300,
+      "height": 180,
+      "bytes": 26407
+    },
+    "zhejianglocal161": {
+      "file": "zhejianglocal161.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Zhejiang7.png",
+      "sha256": "301ba995fb2aeb24981c895570a01d58dc771caa4cab6f75b4835b5ec6f4da56",
+      "width": 300,
+      "height": 180,
+      "bytes": 20265
+    },
+    "zhejianglocal162": {
+      "file": "zhejianglocal162.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E5%A5%BD%E6%98%93%E8%B4%AD.png",
+      "sha256": "49cfa36dd4a7b3276ddb0e7fc4f7a68bb0f075af4af6018b58e21775fe7e1cd4",
+      "width": 1599,
+      "height": 706,
+      "bytes": 99663
+    },
+    "zhejianglocal163": {
+      "file": "zhejianglocal163.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E6%B5%99%E6%B1%9F%E4%B9%8B%E6%B1%9F%E8%AE%B0%E5%BD%95.png",
+      "sha256": "8e0b838c1abf1c7589b4ec35ea46a520a1a95a3ce471d0899823c3d03193d2e2",
+      "width": 210,
+      "height": 210,
+      "bytes": 16842
+    },
+    "shanghailocal164": {
+      "file": "shanghailocal164.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Shanghai6.png",
+      "sha256": "584ae02c686228cc3a6cd400a4bebd649bd0e8e6cd2c7bacee386ae5a8beba4f",
+      "width": 300,
+      "height": 180,
+      "bytes": 19893
+    },
+    "hubeilocal181": {
+      "file": "hubeilocal181.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Hubei5.png",
+      "sha256": "4cc2de129bf8cec3d560dc9378f36e0af2c24bcfb13deb4dfa39a4ce2692d8e4",
+      "width": 300,
+      "height": 180,
+      "bytes": 19548
+    },
+    "hubeilocal183": {
+      "file": "hubeilocal183.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Hubei4.png",
+      "sha256": "de5961ce975983a68f7fcdb463098b1cff7be78a73c76cf8e0d9d9b965149340",
+      "width": 300,
+      "height": 180,
+      "bytes": 19474
+    },
+    "ningxiawenlv": {
+      "file": "ningxiawenlv.png",
+      "sourceUrl": "https://raw.githubusercontent.com/CCSH/IPTV/eae5ef4231bf2238937d2c56c03e9ebaf6dce30d/logo/%E5%AE%81%E5%A4%8F%E6%96%87%E6%97%85.png",
+      "sha256": "65ff608f3effd34276053ba439a42f9b29ae8a9ba2f384899e43fd8a1d94c066",
+      "width": 924,
+      "height": 308,
+      "bytes": 95044
+    }
+  },
+  "legacyFiles": {
+    "hainanweishi.png": {
+      "file": "hainanweishi.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Hainan.png",
+      "sha256": "dfc27c84e9e8c7eb97c88ccc864136050a81f61ad2661fe2049332a6b9e60767",
+      "width": 300,
+      "height": 180,
+      "bytes": 36620
+    },
+    "guangdonglocal21.png": {
+      "file": "guangdonglocal21.png",
+      "sourceUrl": "https://raw.githubusercontent.com/wanglindl/TVlogo/fcded1b0301e41c1388bf4663609a1bf684722c3/img/Guangdong10.png",
+      "sha256": "d33aa382f551e58c40fb1b50455f74910bd8173ef1370738dc26cf171ad999e6",
+      "width": 300,
+      "height": 180,
+      "bytes": 20194
     }
   }
 }

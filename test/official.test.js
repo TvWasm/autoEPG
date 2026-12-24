@@ -129,6 +129,15 @@ test('new local sources preserve channel, Beijing day and original programme bou
   assert.equal(requests, 1);
 });
 
+test('every configured provincial schedule source has a verified local PNG', async () => {
+  const channels = PROVINCIAL_CATALOGUE.channels.filter(c => c.native)
+    .map(({ id }) => ({ id, logo: projectLogo(id) }));
+  for (const { id, logo } of channels) assert(logo, id);
+  assert.equal(await verifyPngLogos(channels, {
+    fetchImpl: async () => { throw new Error('Provincial logos must be available offline'); },
+  }), new Set(channels.map(c => c.logo)).size);
+});
+
 test('provincial channels publish their verified GitHub PNG logo', async () => {
   const date = '2026-12-15', start = beijingTime(`${date} 00:00:00`);
   const entries = PROVINCIAL_CATALOGUE.channels.filter(c => c.id === 'nanjingnews');

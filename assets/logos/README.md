@@ -4,9 +4,9 @@
 
 ## 卫视频道
 
-央视频的部分 PNG 自带中文台名，在频道列表中会与旁边的名称重复。2026-12-23 补齐 23 张透明台标后，央视频卫视分组中的 32 个卫视均使用不附加台名的图标。北京卫视保留 BRTV 字标。吉林卫视的两个频道 ID（`jilinweishi` 和 `ysp610007058`）共用一张图。同组的 CETV1 继续使用央视频原图。
+央视频的部分 PNG 自带中文台名，在频道列表中会与旁边的名称重复。央视频卫视分组中的 32 个卫视均使用不附加台名的图标。北京卫视保留 BRTV 字标。吉林卫视的两个频道 ID（`jilinweishi` 和 `ysp610007058`）共用一张图。同组的 CETV1 使用银白色台标。
 
-重庆卫视使用 [China-TV-HD-Logo 的无字版](https://github.com/mytv-android/China-TV-HD-Logo/blob/92901159928172f8fb019b026937067d2be89bab/重庆卫视.png)。红蓝螺旋图形已与重庆广电的[播出画面](https://cmsimg.cbg.cn/2026/12/22/26debb877a944d0698b718f61538e8e1.jpeg)核对。其余 22 张取自 [TVlogo 全国卫视图集](https://github.com/wanglindl/TVlogo/blob/fcded1b0301e41c1388bf4663609a1bf684722c3/md/03.md)，其中的重庆卫视仍是旧版。
+重庆卫视使用 [China-TV-HD-Logo 的无字版](https://github.com/mytv-android/China-TV-HD-Logo/blob/92901159928172f8fb019b026937067d2be89bab/重庆卫视.png)。红蓝螺旋图形已与重庆广电的[播出画面](https://cmsimg.cbg.cn/2026/12/22/26debb877a944d0698b718f61538e8e1.jpeg)核对。海南卫视使用[同图集的透明椰树标](https://github.com/mytv-android/China-TV-HD-Logo/blob/92901159928172f8fb019b026937067d2be89bab/海南卫视.png)，文件名为 `hainanweishihd.png`。其他卫视台标主要取自 [TVlogo 全国卫视图集](https://github.com/wanglindl/TVlogo/blob/fcded1b0301e41c1388bf4663609a1bf684722c3/md/03.md)。
 
 | 河南卫视 | 重庆卫视 | 江苏卫视 | 东方卫视 | 浙江卫视 | 北京卫视 | 深圳卫视 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,11 +16,13 @@
 
 2026-09-09 从 [CCTV 图集](https://github.com/wanglindl/TVlogo/blob/main/md/01.md) 下载的 33 张银白渐变台标尺寸为 300 × 180，覆盖 34 个 CCTV 频道，包括 CCTV1–17、CCTV5+、CCTV4K、CCTV8K 和 13 个专业频道。CCTV16 高清与 4K 共用一枚台标。
 
-2026-12-15 从 [wanglindl/TVlogo](https://github.com/wanglindl/TVlogo) 和 [CCSH/IPTV](https://github.com/CCSH/IPTV) 新增 46 张 PNG，覆盖部分卫视及北京、成都、南京、深圳等地方频道。未配置本地图的央视频道使用源站可用台标。
+两个 CCTV-6 节目源（`cctv6` 和 `ysp600001802`）共用银白色的 `cctv6.png`，各自保留原有节目和频道 ID。六个 CGTN 频道保留央视频提供的金色原图。
 
-| CCTV1 | CCTV3 | CCTV16 |
+地方频道主要取自 [wanglindl/TVlogo](https://github.com/wanglindl/TVlogo) 和 [CCSH/IPTV](https://github.com/CCSH/IPTV)。同一台的多个频道保留各自的频道名称或编号，方便区分。大湾区卫视及海外版使用广东台官网提供的无字标。河北文旅体育沿用[河北广播电视台的长城标](https://web.cmc.hebtv.com/cms/rmt0336/2/2gfwz/xw/yw/11980646.shtml)，避开带有原频道名的旧图。
+
+| CCTV-6 | 海南卫视 | 大湾区卫视 |
 | --- | --- | --- |
-| ![CCTV1](cctv1.png) | ![CCTV3](cctv3.png) | ![CCTV16](cctv16.png) |
+| <img src="cctv6.png" height="56" alt="CCTV-6"> | <img src="hainanweishihd.png" height="56" alt="海南卫视"> | <img src="dawanquweishi.png" height="56" alt="大湾区卫视"> |
 
 EPG 和 `channels.json` 的台标地址指向本项目：
 
@@ -28,7 +30,7 @@ EPG 和 `channels.json` 的台标地址指向本项目：
 https://raw.githubusercontent.com/TvWasm/autoEPG/main/assets/logos/cctv3.png
 ```
 
-每次生成验证本地 PNG 签名和 SHA-256，运行时不依赖原图集。替换图片时同步更新 `sources.json` 的来源和校验和；文件路径与频道 ID 对应。Fork 的 Actions 使用 `GITHUB_REPOSITORY` 指向该 Fork 的图片。
+每次生成验证本地 PNG 签名和 SHA-256，运行时不依赖原图集。新增节目源时，在 `sources.json` 的 `logos` 中按频道 ID 配置台标及来源。多个 ID 可共用同一文件。更换文件名后，保留旧图并在 `legacyFiles` 中记录，供历史 EPG 继续使用。Fork 的 Actions 使用 `GITHUB_REPOSITORY` 指向该 Fork 的图片。
 
 ## 来源声明
 

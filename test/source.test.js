@@ -18,7 +18,7 @@ test('decodes real website protobuf responses and discovers 73 channels', () => 
   assert(channels[0].aliases.includes('CCTV-1'));
   assert.equal(channels[0].group, '央视频道');
   assert(channels[0].logo.endsWith('/main/assets/logos/cctv1.png'));
-  assert.equal(new URL(channels.find(c => c.id === 'cetv1').logo).hostname, 'resources.yangshipin.cn');
+  assert(channels.find(c => c.id === 'cetv1').logo.endsWith('/main/assets/logos/cetv1.png'));
   assert.equal(channels.find(c => c.name === '湖南卫视').id, 'hunanweishi');
   assert.equal(channels.find(c => c.name === '湖南卫视').group, '卫视频道');
   assert(channels.some(c => c.name === '湖南卫视'));
@@ -30,16 +30,31 @@ test('decodes real website protobuf responses and discovers 73 channels', () => 
 
 test('satellite channels use the same bundled PNGs with and without Yangshipin discovery', async () => {
   const satellites = extractChannels(decode('PageResponse', pageBytes))
-    .filter(c => c.groupId === 'weishi' && c.id !== 'cetv1');
+    .filter(c => c.groupId === 'weishi');
   const fallback = new Map(knownYangshipinChannels([]).map(c => [c.id, c.logo]));
-  assert.equal(satellites.length, 32);
+  assert.equal(satellites.length, 33);
+  const hainan = satellites.find(c => c.id === 'hainanweishi');
+  assert(hainan.aliases.includes('海南卫视高清'));
+  assert(hainan.aliases.includes('旅游卫视'));
   for (const { id, logo } of satellites) {
-    assert(logo.endsWith(`/main/assets/logos/${id}.png`), id);
+    const file = id === 'hainanweishi' ? 'hainanweishihd.png' : `${id}.png`;
+    assert(logo.endsWith(`/main/assets/logos/${file}`), id);
     assert.equal(fallback.get(id), logo, id);
   }
   assert.equal(await verifyPngLogos(satellites, {
     fetchImpl: async () => { throw new Error('Satellite logos must be available offline'); },
   }), satellites.length);
+});
+
+test('both CCTV6 feeds use the silver film logo even when the live page supplies a dark version', () => {
+  const channels = extractChannels({ data: { feedModuleList: [{
+    moduleType: 'tvChannel',
+    dataTvChannelList: ['600108442', '600001802'].map(pid => ({
+      pid, channelName: 'CCTV6', channelType: 'yangshi', tvLogo: 'https://example.com/dark.png',
+    })),
+  }] } });
+  assert.deepEqual(channels.map(c => c.id), ['cctv6', 'ysp600001802']);
+  assert(channels.every(c => c.logo.endsWith('/main/assets/logos/cctv6.png')));
 });
 
 test('the second live Jilin satellite ID shares the bundled logo without merging channels', () => {
@@ -111,13 +126,13 @@ test('checks real PNG signature, deduplicates shared logos and rejects disguised
   }), /not PNG/);
 });
 
-test('bundled CCTV logos pass checksum and PNG validation without fetching upstream copies', async () => {
+test('bundled CCTV and CGTN logos pass checksum and PNG validation without fetching upstream copies', async () => {
   const channels = extractChannels(decode('PageResponse', pageBytes))
-    .filter(c => c.groupId === 'cctv' && new URL(c.logo).hostname === 'raw.githubusercontent.com');
-  assert.equal(channels.length, 34);
+    .filter(c => c.groupId === 'cctv');
+  assert.equal(channels.length, 40);
   assert.equal(await verifyPngLogos(channels, {
     fetchImpl: async () => { throw new Error('Project logos should be verified from the checkout'); },
-  }), 33);
+  }), 39);
 });
 
 test('rejects corrupt/truncated protobuf, non-200 API codes, and missing channels', () => {
